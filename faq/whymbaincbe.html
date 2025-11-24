@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MBA in Coimbatore — Why Choose Coimbatore for MBA | Happy Valley Guide</title>
+
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --navy-1: #031142;
+        --navy-2: #15063c;
+        --accent-start: #193a9c;
+        --accent-end: #23146a;
+        --cta-start: #4e73df;
+        --cta-end: #7b5cff;
+        --muted: #6b7280;
+        --card-bg: #0f1724; /* deep card background variant */
+        --glass: rgba(255,255,255,0.04);
+    }
+
+    html,body{
+        margin:0;
+        padding:0;
+        font-family: 'Poppins', Arial, sans-serif;
+        background: #f5f7fb;
+        color: #0b1a2b;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Top bar & navbar (matching index) */
+    .top-bar{
+        background: var(--navy-1);
+        color: #fff;
+        font-size:14px;
+        display:flex;
+        justify-content:space-between;
+        padding:8px 20px;
+    }
+    .navbar{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:14px 28px;
+        background:#fff;
+        box-shadow: 0 4px 15px rgba(2,6,23,0.06);
+        position:sticky;
+        top:0;
+        z-index:40;
+    }
+    .brand{
+        display:flex;
+        gap:14px;
+        align-items:center;
+    }
+    .brand .logo{
+        font-weight:700;
+        color:var(--navy-1);
+        font-size:22px;
+        letter-spacing:0.6px;
+    }
+    .nav-links a{
+        text-decoration:none;
+        color:var(--navy-1);
+        margin-left:22px;
+        font-weight:600;
+    }
+
+    /* HERO BANNER - Option A: city skyline dark look */
+    .hero {
+        position:relative;
+        background-image: url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a4d7d42f6f7e4670d1f5e62e0b3f7f0');
+        background-size:cover;
+        background-position:center;
+        min-height:36vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:60px 20px;
+        color:#fff;
+    }
+    .hero::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background: linear-gradient(180deg, rgba(3,17,66,0.65) 0%, rgba(21,6,60,0.72) 100%);
+        z-index:1;
+    }
+    .hero-inner{
+        position:relative;
+        z-index:2;
+        max-width:1100px;
+        text-align:center;
+        padding: 28px;
+    }
+    .hero h1{
+        margin:0 0 12px;
+        font-size:44px;
+        line-height:1.05;
+        color: #eaf1ff;
+        font-weight:800;
+        text-shadow: 0 6px 28px rgba(3,17,66,0.5);
+    }
+    .hero p.lead{
+        margin:0;
+        color: rgba(235,245,255,0.9);
+        font-size:18px;
+        max-width:900px;
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    /* Page container */
+    .container{
+        max-width:1100px;
+        margin:36px auto;
+        padding:0 20px 80px;
+    }
+
+    /* Two-column layout for content + aside */
+    .layout{
+        display:flex;
+        gap:32px;
+        align-items:flex-start;
+    }
+    @media (max-width:992px){ .layout{ flex-direction:column; } }
+
+    /* Main content styling */
+    .content{
+        flex:2;
+    }
+    .content h2{
+        color:var(--navy-1);
+        font-size:26px;
+        margin:18px 0 10px;
+        font-weight:700;
+        text-shadow: 0 0 8px rgba(3,17,66,0.06);
+    }
+    .content p{
+        color:#223;
+        line-height:1.78;
+        font-size:16px;
+        margin:12px 0 0;
+        text-align:justify;
+    }
+    .content ul{ margin:10px 0 18px 20px; color:#223; line-height:1.7; }
+
+    /* Feature cards / bullets */
+    .feature{
+        background: linear-gradient(180deg, rgba(3,17,66,0.02), rgba(3,17,66,0.01));
+        border-left:4px solid var(--accent-start);
+        padding:16px;
+        border-radius:10px;
+        margin:18px 0;
+    }
+    .feature h3{ margin:0; color:var(--navy-1); font-size:18px; }
+    .feature p{ margin:8px 0 0; color:#223; }
+
+    /* Aside - enquiry + CTA + comment box */
+.aside {
+    flex: 0.95;
+    min-width: 260px;
+}
+
+/* Updated Card to Match Index Page's Premium Look */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+    border: 1px solid rgba(25, 58, 156, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Headings Inside Card */
+.card h4 {
+    margin: 0 0 12px;
+    color: #193a9c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.card .muted {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Form Fields */
+.enq input, .enq textarea {
+    width: 80%;
+    padding: 12px 12px;
+    border-radius: 15px;
+    border: 1px solid rgba(25, 58, 156, 0.18);
+    margin-bottom: 12px;
+    font-size: 15px;
+    background: #f9f9ff;
+    transition: all 0.3s ease;
+}
+
+.enq input:focus, 
+.enq textarea:focus {
+    border-color: #23146a;
+    box-shadow: 0 0 8px rgba(25, 58, 156, 0.25);
+    background: #ffffff;
+    outline: none;
+}
+
+/* Buttons (Matching Explore More Gradient Theme) */
+.btn {
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: linear-gradient(135deg, #193a9c, #23146a);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #031142, #15063c);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+/* Comments List */
+.comments-list {
+    margin-top: 12px;
+}
+
+/* Single Comment Box */
+.comment {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #f8f9ff;
+    border-left: 4px solid #193a9c;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: 0.25s ease;
+}
+
+.comment:hover {
+    transform: translateX(4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.comment .meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+.comment .txt {
+    color: #111827;
+    line-height: 2;
+    font-size: 20px;
+}
+
+
+    /* Footer helpline (like index) */
+    .helpline{
+        background: linear-gradient(135deg, var(--navy-1), var(--navy-2));
+        color:#fff;
+        text-align:center;
+        padding:18px;
+        font-weight:700;
+        border-radius:10px;
+        margin:30px 0 60px;
+    }
+
+    /* WhatsApp floating button (same as index style) */
+    .whatsapp-button{
+        position:fixed;
+        bottom:20px;
+        right:20px;
+        width:60px;
+        height:60px;
+        z-index:200;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        border-radius:50%;
+        background: linear-gradient(135deg, #193a9c, #23146a);
+        box-shadow:0 10px 30px rgba(3,17,66,0.28);
+        transition:transform .2s;
+    }
+    .whatsapp-button img{ width:34px; height:34px; filter: invert(1) contrast(1.1); }
+    .whatsapp-button:hover{ transform:scale(1.06); }
+
+    /* Small utilities */
+    .muted{ color:var(--muted); font-size:14px; }
+
+    @media (max-width:640px){
+        .hero h1{ font-size:28px; }
+        .hero p.lead{ font-size:15px; }
+        .layout{ gap:18px; }
+        .aside{ width:100%; }
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- top bar + nav (keeps look consistent with index) -->
+    <div class="top-bar">
+        <div>Call: +91 95003 77314</div>
+        <div>Email: admissions@happyvalley.edu</div>
+    </div>
+
+    <div class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="brand">
+            <div class="logo">MBA GUIDE</div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="faq.html">FAQ</a>
+            <a href="allmbaclg.html">Colleges</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+            <h1 id="hero-title">Why Choose Coimbatore for your MBA?</h1>
+            <p class="lead">While selecting an MBA program the city you study in matters almost as much as the institution. Coimbatore offers a strategic mix of academic depth, industry proximity and cost-effective student living — making it one of Tamil Nadu’s top choices for management education.</p>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <div class="layout">
+            <!-- MAIN CONTENT -->
+            <article class="content" aria-label="Main content">
+                <!-- Intro paragraph (faithful to user's structure but original wording) -->
+                <p><strong>Coimbatore’s strengths</strong> stem from a rich academic heritage and a thriving regional economy. For MBA aspirants the city delivers an ecosystem where rigorous classroom training and hands-on industry exposure coexist. Below we walk through the major reasons students increasingly choose Coimbatore as the preferred destination for management studies.</p>
+
+                <!-- 1 -->
+                <div class="feature" aria-hidden="false">
+                    <h3>1. Thriving educational hub</h3>
+                    <p>Coimbatore hosts numerous colleges and research centres whose academic depth raises the overall standard of higher education in the city. Renowned technical and engineering institutions create a spillover effect — improving faculty collaboration, research partnerships and access to internship pipelines for business schools.</p>
+                </div>
+
+                <!-- 2 -->
+                <div class="feature">
+                    <h3>2. Diverse, reputable MBA institutions</h3>
+                    <p>The city is home to many well-regarded business programs that offer a variety of specializations. These institutions combine established curricula, experienced faculty and modern facilities to deliver a quality management education tailored to different career goals.</p>
+                </div>
+
+                <!-- 3 -->
+                 <div class="feature">
+                <h2>3. Industry-driven learning environment</h2>
+                <p>Coimbatore’s economy—anchored in textiles, manufacturing and a growing services sector—provides excellent opportunities for internships, live projects and industrial visits. Students benefit from proximity to companies across manufacturing, healthcare, IT and finance, which enhances their practical learning and employability.</p>
+
+                </div><!-- 4 -->
+                 <div class="feature">
+                <h2>4. Affordable student living</h2>
+                <p>Compared with major metros such as Chennai or Bangalore, Coimbatore offers lower living costs without compromising on infrastructure. Reasonably priced accommodation, food and transport mean students can invest more in learning resources and professional development.</p>
+
+                </div><!-- 5 -->
+                 <div class="feature">
+                <h2>5. Supportive and collaborative student community</h2>
+                <p>Institutions in Coimbatore promote a collaborative culture—peer learning, student clubs, entrepreneurship cells and social initiatives are common. This supportive environment helps students grow leadership and networking skills essential for management careers.</p>
+
+                </div><!-- 6 -->
+                 <div class="feature">
+                <h2>6. Strategic location & connectivity</h2>
+                <p>Coimbatore’s well-developed transport links (road, rail and an international airport) make the city easily accessible from major metros. This connectivity simplifies travel to industry events, conferences, internships and placements across South India.</p>
+
+                </div><!-- 7 -->
+                 <div class="feature">
+                <h2>7. Focus on innovation & entrepreneurship</h2>
+                <p>Recent years have seen a rise in startups and incubation activity in Coimbatore. Many colleges provide incubation support and mentorship, helping aspiring entrepreneurs take their ideas from concept to market — a big plus for MBA students interested in startups.</p>
+
+                </div><!-- 8 -->
+                 <div class="feature">
+                <h2>8. Quality of life & cultural richness</h2>
+                <p>Beyond academics, Coimbatore offers pleasant weather, green spaces, and a rich cultural scene. The city balances a calm lifestyle with vibrant festivals and food culture — creating a comfortable setting for two years of study.</p>
+
+                </div><!-- Conclusion -->
+                 <div class="feature">
+                <h2>9. Conclusion</h2>
+                <p>For MBA aspirants seeking a balanced, practical and affordable management education, Coimbatore presents a compelling case. A strong academic base, industrial linkages, lower living costs and a supportive student ecosystem together create a nurturing environment that accelerates professional growth. If you prioritise hands-on learning, affordability and regional industry exposure, Coimbatore is a top choice in Tamil Nadu for your MBA journey.</p>
+
+                </div><!-- small CTA -->
+                <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+                    <a class="btn btn-primary" href="allmbaclg.html">See Top Colleges</a>
+                    <a class="btn btn-primary" href="contact.html">Contact Admissions</a>
+                </div>
+            </article>
+
+            <!-- ASIDE: Enquiry + Comments -->
+            <aside class="aside" aria-label="Aside widgets">
+                <!-- Enquiry card -->
+                <div class="card enq" aria-live="polite">
+                    <h4>Enquire for more</h4>
+                    <p class="muted">Ask about admissions, placements or campus visits — we will respond.</p>
+                    <input id="enq-name" type="text" placeholder="Your name" />
+                    <input id="enq-email" type="email" placeholder="Email address" />
+                    <input id="enq-phone" type="tel" placeholder="Phone number" />
+                    <textarea id="enq-msg" rows="4" placeholder="Brief message (optional)"></textarea>
+                    <button class="btn btn-primary" id="enq-submit">Submit</button>
+                    <div id="enq-feedback" class="muted" style="margin-top:8px; display:none;"></div>
+                </div>
+
+                <!-- Comments -->
+                <div class="card">
+                    <h4>Comments</h4>
+                    <p class="muted">Share your thoughts or ask a question — comments are stored locally.</p>
+
+                    <input id="c-name" type="text" placeholder="Name" />
+                    <input id="c-email" type="email" placeholder="Email (optional)" />
+                    <textarea id="c-text" rows="4" placeholder="Write your comment"></textarea>
+                    <div style="display:flex; gap:10px; margin-top:8px;">
+                        <button class="btn btn-primary" id="c-submit">Post Comment</button>
+                        <button class="btn btn-primary">Clear</button>
+                    </div>
+
+                    <div class="comments-list" id="comments-list" aria-live="polite"></div>
+                </div>
+
+                <!-- Quick contacts -->
+                <div class="card">
+                    <h4>Need a quick call?</h4>
+                    <p class="muted">Admissions Helpline</p>
+                    <div style="display:flex; gap:10px; margin-top:8px;">
+                        <a class="btn btn-primary" href="tel:+918095797575">Call Helpline</a>
+                        <a class="btn btn-primary">Email</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Helpline banner -->
+        <div class="helpline">Helpline: +91 80957 97575 — Admissions & Guidance</div>
+
+    </main>
+
+    <!-- WhatsApp floating button - same style as index, opens chat -->
+    <a class="whatsapp-button" href="https://wa.me/919500377314" target="_blank" aria-label="Chat on WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+<script>
+/* ---------- Enquiry: simply give user a feedback (front-end only) ---------- */
+document.getElementById('enq-submit').addEventListener('click', function(){
+    const n = document.getElementById('enq-name').value.trim();
+    const e = document.getElementById('enq-email').value.trim();
+    const p = document.getElementById('enq-phone').value.trim();
+    const m = document.getElementById('enq-msg').value.trim();
+    const fb = document.getElementById('enq-feedback');
+
+    if(!n || !e || !p){
+        fb.style.display='block';
+        fb.style.color = '#c0392b';
+        fb.textContent = 'Please enter name, email and phone to submit enquiry.';
+        return;
+    }
+
+    // simulate submission (no backend). Store enquiry locally for admin preview
+    const enquiries = JSON.parse(localStorage.getItem('hv_enquiries') || '[]');
+    enquiries.unshift({ name:n, email:e, phone:p, message:m, ts: new Date().toISOString() });
+    localStorage.setItem('hv_enquiries', JSON.stringify(enquiries));
+
+    fb.style.display='block';
+    fb.style.color = '#0a7d3a';
+    fb.textContent = 'Thank you — your enquiry has been recorded. We will contact you shortly.';
+
+    // clear fields after small delay
+    setTimeout(()=> {
+        document.getElementById('enq-name').value='';
+        document.getElementById('enq-email').value='';
+        document.getElementById('enq-phone').value='';
+        document.getElementById('enq-msg').value='';
+    },800);
+});
+
+/* ---------- Comments: store & show locally (localStorage) ---------- */
+const cSubmit = document.getElementById('c-submit');
+const cClear = document.getElementById('c-clear');
+const cList = document.getElementById('comments-list');
+
+function renderComments(){
+    const comments = JSON.parse(localStorage.getItem('hv_comments') || '[]');
+    cList.innerHTML = comments.map(c => {
+        const time = new Date(c.ts).toLocaleString();
+        return `<div class="comment">
+                    <div class="meta"><strong>${escapeHtml(c.name||'Anonymous')}</strong> · <span class="muted">${time}</span></div>
+                    <div class="txt">${escapeHtml(c.text)}</div>
+                </div>`;
+    }).join('');
+}
+
+function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(m){
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);
+    });
+}
+
+cSubmit.addEventListener('click', function(){
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const text = document.getElementById('c-text').value.trim();
+    if(!text){
+        alert('Please enter a comment before posting.');
+        return;
+    }
+    const comments = JSON.parse(localStorage.getItem('hv_comments') || '[]');
+    comments.unshift({ name: name || 'Anonymous', email: email || '', text:text, ts: new Date().toISOString() });
+    localStorage.setItem('hv_comments', JSON.stringify(comments));
+    document.getElementById('c-name').value='';
+    document.getElementById('c-email').value='';
+    document.getElementById('c-text').value='';
+    renderComments();
+});
+
+cClear.addEventListener('click', function(){
+    if(confirm('Clear all saved comments from this browser?')){
+        localStorage.removeItem('hv_comments');
+        renderComments();
+    }
+});
+
+// render initial
+renderComments();
+
+/* ---------- optional: keyboard shortcut focus search (/) ---------- */
+document.addEventListener('keydown', function(e){
+    if(e.key === '/'){ 
+        const s = document.querySelector('input[placeholder*="Search"]');
+        if(s){ s.focus(); e.preventDefault(); }
+    }
+});
+</script>
+
+</body>
+</html>

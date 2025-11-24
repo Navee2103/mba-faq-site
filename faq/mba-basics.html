@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is MBA?</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(160deg, #f0f4ff, #fffaf0);
+        color: #333;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 50px 40px;
+        border-radius: 20px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        animation: slideFade 0.8s ease;
+    }
+
+    @keyframes slideFade {
+        from {opacity: 0; transform: translateY(50px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 42px;
+        font-weight: 700;
+        background: linear-gradient(to right, #003c8f, #8e24aa);
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 30px;
+    }
+
+    h2.section-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-top: 40px;
+        color: #1a237e;
+        border-bottom: 2px solid #4e73df;
+        padding-bottom: 8px;
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 1.8;
+        margin: 15px 0;
+        color: #333;
+    }
+
+    .highlight-box {
+        background: #f3e5f5;
+        border-left: 6px solid #8e24aa;
+        padding: 22px;
+        border-radius: 12px;
+        margin: 25px 0;
+        animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 5px #ce93d8; }
+        to { box-shadow: 0 0 18px #ba68c8; }
+    }
+
+    .list {
+        margin-top: 15px;
+    }
+
+    .list li {
+        font-size: 17px;
+        margin: 12px 0;
+        color: #004d40;
+        position: relative;
+        padding-left: 25px;
+    }
+
+    .list li::before {
+        content: "✔";
+        color: #4e73df;
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .card {
+        background: #e8f0fe;
+        border-radius: 15px;
+        padding: 20px 25px;
+        margin: 20px 0;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+    }
+
+    .icon {
+        font-weight: bold;
+        color: #4e73df;
+        margin-right: 10px;
+    }
+
+    /* Extra Feature Box */
+    .feature-box {
+        background: linear-gradient(145deg, #fff9e6, #e6f7ff);
+        border-left: 6px solid #1cc88a;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin: 25px 0;
+    }
+
+    .career-paths li::before {
+        content: "💼";
+        margin-right: 8px;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px){
+        .container {
+            padding: 30px 20px;
+        }
+        h1 { font-size: 36px; }
+        h2.section-title { font-size: 24px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>What is an MBA?</h1>
+
+    <p>An MBA (Master of Business Administration) is one of the most prestigious and globally recognized postgraduate degrees designed to build strong managerial, analytical, leadership, and strategic decision-making skills. It equips students to understand business operations, team management, and critical financial, marketing, and operational decision-making.</p>
+
+    <div class="highlight-box">
+        <b style="color:#6a1b9a; font-size:18px;">In simple words:</b>
+        <p style="margin-top:10px;">An MBA transforms a student into a business professional capable of leading teams, managing companies, solving real-world problems, and growing into corporate or entrepreneurial roles.</p>
+    </div>
+
+    <h2 class="section-title">Core Subjects & Skills Learned</h2>
+    <p>An MBA covers a wide range of subjects through classroom sessions, case studies, internships, and live projects:</p>
+    <ul class="list">
+        <li>Business Communication & Leadership</li>
+        <li>Marketing, Sales & Consumer Behaviour</li>
+        <li>Financial Management & Investments</li>
+        <li>Human Resource Management</li>
+        <li>Operations, Supply Chain & Quality Management</li>
+        <li>Business Analytics, AI & Data-driven Decisions</li>
+        <li>Entrepreneurship & Innovation</li>
+    </ul>
+
+    <h2 class="section-title">Why Students Choose an MBA</h2>
+    <div class="card">
+        <p>Students pursue an MBA for career growth, skill enhancement, and global exposure:</p>
+        <ul class="list">
+            <li>High-paying job opportunities across industries</li>
+            <li>Faster career promotions and leadership roles</li>
+            <li>Opportunities in MNCs and global organizations</li>
+            <li>Networking, industry exposure, and live projects</li>
+            <li>Strong foundation for entrepreneurship</li>
+        </ul>
+    </div>
+
+    <h2 class="section-title">Who Should Study MBA?</h2>
+    <p>An MBA is ideal for students aspiring to take on managerial roles, team leadership, consulting, analytics, or entrepreneurship.</p>
+
+    <div class="feature-box">
+        <p>Whether you are from engineering, arts, commerce, science, or diploma backgrounds, an MBA opens doors to business leadership and corporate strategy roles.</p>
+    </div>
+
+    <h2 class="section-title">Career Paths After MBA</h2>
+    <ul class="list career-paths">
+        <li>Management Consultant</li>
+        <li>Business Analyst</li>
+        <li>Marketing Manager</li>
+        <li>Financial Manager / Investment Banker</li>
+        <li>Human Resources Manager</li>
+        <li>Operations & Supply Chain Manager</li>
+        <li>Entrepreneur / Startup Founder</li>
+    </ul>
+
+    <h2 class="section-title">Did You Know?</h2>
+    <div class="highlight-box">
+        <p>Many top global companies prefer hiring MBA graduates for leadership positions due to their strategic thinking, decision-making skills, and business acumen.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

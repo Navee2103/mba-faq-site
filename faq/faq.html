@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MBA FAQ — HVBS (Detailed, Searchable)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent-start: #193a9c;
+    --accent-end: #23146a;
+    --accent-dark: #031142;
+    --muted: #6b7280;
+    --bg: #f6f7ff;
+    --card: #ffffff;
+    --glass: rgba(3,17,66,0.04);
+    --max-width: 1200px;
+    --sidebar-w: 300px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#f7f8ff 0%, #f2f4ff 100%);
+    color:#0b1220;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  /* Top header */
+  .topbar{
+    background: linear-gradient(135deg,var(--accent-start),var(--accent-end));
+    color:#fff;
+    padding:22px 18px;
+    box-shadow: 0 12px 40px rgba(25,58,156,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .brand{
+    display:flex; gap:14px; align-items:center;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.3px}
+  .brand p{margin:0;font-size:13px;opacity:0.92}
+
+  .top-actions{display:flex; gap:10px; align-items:center;}
+  .top-actions .btn{
+    background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;
+  }
+  .top-actions .btn.ghost{background:transparent}
+  .top-actions .cta{ background: linear-gradient(90deg,#fff 0%, rgba(255,255,255,0.9) 100%); color:var(--accent-end) }
+
+  /* Layout */
+  .wrap{max-width:var(--max-width); margin:26px auto; padding:0 18px; display:grid; grid-template-columns: var(--sidebar-w) 1fr; gap:20px;}
+  @media (max-width: 980px){ .wrap{ grid-template-columns: 1fr; padding:0 14px } .sidebar{ position:relative; top:auto; left:auto; transform:none; } }
+
+  /* Sidebar */
+  .sidebar{
+    position:sticky; top:26px; align-self:start;
+    background: linear-gradient(180deg, rgba(25,58,156,0.04), rgba(35,20,106,0.02));
+    border-radius:12px; padding:16px; box-shadow: 0 10px 28px rgba(2,6,23,0.05); height: fit-content;
+    border: 1px solid rgba(25,58,156,0.06);
+  }
+  .sidebar h3{ margin:6px 0 12px; color:var(--accent-end); font-size:16px}
+  .search-small{ display:flex; gap:8px; margin-bottom:12px }
+  .search-small input{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(15,23,42,0.06); font-size:14px }
+  .category-list{ display:flex; flex-direction:column; gap:8px; margin-top:6px }
+  .cat-btn{
+    background:#fff; border-radius:8px; padding:10px 12px; text-align:left; border:1px solid rgba(15,23,42,0.04); cursor:pointer; font-weight:600;
+    transition: all .18s; color:#0f172a;
+  }
+  .cat-btn:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(3,17,66,0.06) }
+  .cat-btn.active{ background: linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:#fff; box-shadow:0 12px 30px rgba(35,20,106,0.12) }
+
+  .sidebar .tools{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap }
+  .side-note{ margin-top:12px; font-size:13px; color:var(--muted) }
+
+  /* Main content */
+  .main{
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .controls{
+    display:flex; justify-content:space-between; gap:12px; align-items:center;
+  }
+  .controls .left{ display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+  .controls .left .search{
+    min-width:320px; max-width:640px; flex:1;
+  }
+  .search input{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(15,23,42,0.06); background:#fff; font-size:15px }
+  .controls .right{ display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  .action-btn{
+    padding:10px 12px; border-radius:10px; background:#fff; border:1px solid rgba(15,23,42,0.06); font-weight:700; cursor:pointer;
+    transition:all .18s;
+  }
+  .action-btn.primary{ background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); color:#fff; border:none }
+  .action-btn:hover{ transform:translateY(-3px); box-shadow:0 10px 32px rgba(3,17,66,0.08) }
+
+  /* FAQ list */
+  .faq-list{ display:flex; flex-direction:column; gap:12px; margin-top:6px }
+  .faq-item{
+    background:var(--card); border-radius:12px; padding:16px; box-shadow:0 8px 28px rgba(2,6,23,0.04); border:1px solid rgba(15,23,42,0.03);
+    transition:all .18s; display:grid; grid-template-columns: 36px 1fr 120px; gap:12px; align-items:start;
+  }
+  .faq-item .check-wrap{ display:flex; align-items:flex-start; gap:8px; padding-top:6px }
+  .faq-item .check-wrap input{ width:20px; height:20px; transform:scale(1.05) }
+
+  .question{
+    font-weight:700; color:var(--accent-end); font-size:16px; margin-bottom:8px; display:flex; justify-content:space-between; gap:10px;
+  }
+  .q-left{ display:flex; gap:12px; align-items:flex-start; }
+  .q-meta{ font-size:13px; color:var(--muted); margin-top:4px }
+  .answer{ display:none; color:#122; font-size:15px; line-height:1.7; margin-top:10px; }
+
+  .faq-actions{ display:flex; gap:8px; align-items:center; justify-self:end }
+  .faq-actions button{ border:none; background:transparent; cursor:pointer; color:var(--muted); font-weight:700; padding:6px 8px; border-radius:8px }
+  .faq-actions button:hover{ color:var(--accent-end); transform:translateY(-2px) }
+
+  .faq-item.open{ grid-template-columns: 36px 1fr 160px; }
+  .faq-item.open .answer{ display:block }
+
+  /* small icon */
+  .badge{ display:inline-block; padding:6px 8px; border-radius:999px; background:linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:#fff; font-size:12px; font-weight:700 }
+
+  /* utilities */
+  .empty{ padding:40px; text-align:center; color:var(--muted) }
+
+  /* WhatsApp Floating CTA */
+  .whatsapp-fab{ position:fixed; right:18px; bottom:18px; z-index:1400 }
+  .whatsapp-fab a{
+    display:flex; gap:10px; align-items:center; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; padding:12px 16px; border-radius:999px; text-decoration:none;
+    box-shadow:0 12px 36px rgba(18,139,126,0.18); font-weight:800;
+  }
+  .whatsapp-fab a .num{ font-weight:700; font-size:13px; opacity:0.95 }
+
+  /* Scroll to top */
+  .scroll-top{ position:fixed; right:18px; bottom:84px; z-index:1400; display:none }
+  .scroll-top button{ background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); color:#fff; border:none; padding:10px 12px; border-radius:12px; cursor:pointer; box-shadow:0 10px 30px rgba(25,58,156,0.12) }
+
+  /* Responsive tweaks */
+  @media (max-width: 980px){
+    .faq-item{ grid-template-columns: 28px 1fr; padding:12px }
+    .faq-actions{ display:flex; gap:6px; margin-top:6px; justify-content:flex-start }
+    .faq-item.open{ grid-template-columns: 28px 1fr }
+    .wrap{ gap:14px }
+    .sidebar{ position:relative; top:auto; }
+    .controls .left .search{ min-width: auto }
+    .top-actions .btn{ display:none }
+  }
+  /* print tweaks */
+  @media print{
+    .sidebar, .topbar, .whatsapp-fab, .scroll-top, .controls{ display:none !important }
+    body{ background:#fff }
+    .faq-item{ page-break-inside: avoid; border: none; box-shadow:none; }
+  }
+
+  /* subtle animations */
+  .fade-in{ animation: fadeIn .36s ease both }
+  @keyframes fadeIn{ from{ opacity: 0; transform: translateY(6px) } to { opacity:1; transform:none } }
+</style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">HVBS</div>
+      <div>
+        <h1>Happy Valley Business School — MBA FAQs</h1>
+        <p style="margin-top:6px;font-size:13px;opacity:0.92">In-depth answers, admissions, placements, fees, and career guidance</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" onclick="window.print()">Print FAQs</button>
+      <button class="btn" onclick="document.getElementById('searchMain').focus()">Search</button>
+    </div>
+  </div>
+
+  <!-- LAYOUT WRAP -->
+  <div class="wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar fade-in" aria-label="FAQ categories">
+      <h3>Browse by Category</h3>
+
+      <div class="search-small">
+        <input id="searchSmall" placeholder="Quick search FAQs..." />
+      </div>
+
+      <div class="category-list" id="categoryList">
+        <button class="cat-btn active" data-cat="all">All Categories</button>
+        <button class="cat-btn" data-cat="general">General</button>
+        <button class="cat-btn" data-cat="admissions">Admissions</button>
+        <button class="cat-btn" data-cat="fees">Fees & Scholarships</button>
+        <button class="cat-btn" data-cat="exams">Entrance Exams</button>
+        <button class="cat-btn" data-cat="placements">Placements</button>
+        <button class="cat-btn" data-cat="specializations">Specializations</button>
+        <button class="cat-btn" data-cat="campus">Campus & Facilities</button>
+        <button class="cat-btn" data-cat="careers">Careers & Alumni</button>
+        <button class="cat-btn" data-cat="hvbs">HVBS Info</button>
+      </div>
+
+      
+
+      <div class="side-note">
+        Tip: Use the search box to filter questions instantly. Select multiple FAQs using checkboxes and print or export them.
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="controls">
+        <div class="left">
+          <div class="search">
+            <input id="searchMain" placeholder="Search all FAQs (type a keyword, e.g. 'placement', 'fees', 'CAT')">
+          </div>
+        </div>
+
+        <div class="right">
+          <button class="action-btn" id="selectAllVisible">Select All Visible</button>
+          <button class="action-btn" id="deselectAll">Clear Selection</button>
+          <button class="action-btn primary" id="printSelected">Print Selected</button>
+        </div>
+      </div>
+
+      <section id="faqList" class="faq-list" aria-live="polite">
+        <!-- FAQs will be injected here by JavaScript -->
+      </section>
+
+      <div id="empty" class="empty" style="display:none">No FAQs found — try a different keyword or category.</div>
+    </main>
+  </div>
+
+  <!-- Whatsapp FAB -->
+  <div class="whatsapp-fab">
+    <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:0 0 18px; margin-left:2px">
+        <path d="M21.7 4.3a11 11 0 1 0-2.1 15.9L22 22l1.8-5.1a11 11 0 0 0-2.1-12.6z" fill="#fff" opacity=".06"></path>
+        <path d="M17.472 14.382c-.297-.149-1.758-.866-2.03-.966-.273-.099-.472-.148-.672.15-.199.297-.768.966-.942 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.884-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.607.134-.133.298-.347.447-.52.149-.173.198-.297.298-.496.099-.198.05-.372-.025-.52-.075-.149-.672-1.618-.92-2.218-.242-.583-.487-.504-.672-.513l-.572-.01c-.199 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.71.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.412.248-.693.248-1.287.173-1.412-.074-.124-.273-.198-.57-.347z" fill="#fff"/>
+      </svg>
+      <span style="font-size:14px">Chat on WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Scroll top -->
+  <div class="scroll-top"><button id="scrollTopBtn">↑ Top</button></div>
+
+<script>
+/* -------------------------
+   Configuration & Data
+   ------------------------- */
+const WHATSAPP_NUMBER = '919999999999'; // <-- replace with your number (country code + number, no '+')
+const WHATSAPP_TEXT = encodeURIComponent("Hello HVBS team, I have a query about MBA admissions. Kindly assist me.");
+
+/* 50+ FAQs grouped by category (concise keys: id, q, a, cat, tags) */
+/* Each answer is 3+ lines (approx) — edit content as needed */
+const FAQS = [
+  /* GENERAL */
+  {id: 'g1', cat:'general', tags:['what','mba','overview'], q: 'What is an MBA and how does it differ from other postgraduate courses?',
+   a: `An MBA (Master of Business Administration) is a professional postgraduate degree focused on management theory and practice. It blends case studies, internships, projects, and industry exposure rather than purely academic research. The program prepares graduates for leadership roles by developing strategic thinking, finance, marketing, operations, and soft skills.`},
+  {id: 'g2', cat:'general', tags:['duration','timeline'], q: 'How long is a full-time MBA program?',
+   a: `A standard full-time MBA typically lasts two years across four semesters. Many programs include a summer internship between the first and second years, capstone projects, and optional industry certifications. Executive and part-time MBAs vary in duration, often ranging from 12 months to 3 years depending on structure and delivery.`},
+  {id: 'g3', cat:'general', tags:['value','return','career'], q: 'Is an MBA worth the investment?',
+   a: `The value of an MBA depends on program quality, personal goals, and the ROI you expect. Top programs offer strong placement support, networking, and higher starting salaries, which can offset costs. For many, the degree accelerates career growth and transitions into managerial roles; for others, industry experience combined with targeted MBAs yields the best return.`},
+  {id: 'g4', cat:'general', tags:['who','suits'], q: 'Who should consider pursuing an MBA?',
+   a: `An MBA benefits professionals aiming for leadership, career change, or entrepreneurship. It is useful if you want formal training in business strategy, finance, marketing, analytics, and people management. Fresh graduates and mid-career professionals both benefit—freshers gain foundational skills, while experienced hires leverage classroom insights for career shifts.`},
+  {id: 'g5', cat:'general', tags:['types','programs'], q: 'What types of MBA programs are available?',
+   a: `There are full-time, part-time, executive (EMBA), online, and specialized MBAs. Full-time is best for early-career students; EMBA suits senior professionals; online and part-time allow working students to balance jobs. Specialized MBAs focus on areas like Finance, Marketing, Analytics, or HR to build domain-focused expertise.`},
+
+  /* ADMISSIONS */
+  {id: 'a1', cat:'admissions', tags:['eligibility','criteria'], q: 'What are the typical eligibility criteria for MBA admissions?',
+   a: `Most Indian colleges require a bachelor’s degree from a recognized university with minimum aggregate marks (often 50%+). Admission typically involves an acceptable entrance exam score (CAT/CMAT/MAT/TANCET/KMAT), followed by group discussion (GD), personal interview (PI), and sometimes a written ability test. Some institutes also consider work experience and extra-curricular achievements.`},
+  {id: 'a2', cat:'admissions', tags:['application','process'], q: 'What is the usual MBA application process?',
+   a: `The process involves registering for the entrance exam, submitting application forms to colleges, and attending shortlisting stages like GD/PI. Many colleges have their own application portals and deadlines—so tracking dates, preparing required documents, and tailoring SOPs or resumes is essential. Some institutes also offer direct admissions or management quota seats with clear guidelines.`},
+  {id: 'a3', cat:'admissions', tags:['interview','gd'], q: 'How should I prepare for GD and personal interviews (PI)?',
+   a: `Preparation includes current affairs, industry trends, reading business news, and practicing case-based discussions. Focus on clarity of thought, structured answers (problem statement, analysis, conclusion), and soft skills like communication and leadership examples. Mock interviews and GD practice with peers or mentors significantly improve confidence and performance.`},
+  {id: 'a4', cat:'admissions', tags:['documents','certificate'], q: 'Which documents are commonly required for MBA admission?',
+   a: `Common documents include degree/provisional certificate, mark sheets, entrance exam scorecard, identity proof, category certificate (if applicable), passport-size photographs, work experience certificates (if any), and sponsorship letters (for sponsored candidates). Always check institute-specific requirements and keep both originals and attested copies ready for verification.`},
+  {id: 'a5', cat:'admissions', tags:['deadlines','timelines'], q: 'When should I start preparing my MBA applications?',
+   a: `Start research and shortlisting 6–9 months before application deadlines. Register for entrance exams 3–6 months prior, allocate time for exam preparation, and draft application materials. Early preparation helps with scholarship requests, scheduling interviews, and managing logistics like accommodation or relocation if required.`},
+
+  /* FEES & SCHOLARSHIPS */
+  {id: 'f1', cat:'fees', tags:['fees','costs'], q: 'What is the cost range for MBA programs in India?',
+   a: `MBA costs vary widely—from affordable state or private colleges (₹1–4 Lakh total) to premium institutes with fees between ₹10–25 Lakh. Fees depend on reputation, faculty, infrastructure, and placement packages. Consider additional costs like accommodation, study materials, exam fees, and living expenses when calculating total investment.`},
+  {id: 'f2', cat:'fees', tags:['scholarships','financial'], q: 'Are scholarships or financial aid available for MBA students?',
+   a: `Yes, scholarships are available based on merit, need, entrance scores, or special categories. Institutes offer campus scholarships, while banks and external foundations provide education loans and fee assistance. Early application for scholarships and maintaining a strong academic and entrance profile improves your chances of financial support.`},
+  {id: 'f3', cat:'fees', tags:['loans','emi'], q: 'How do education loans for MBA work in India?',
+   a: `Education loans cover tuition and living expenses; repayment typically begins after course completion with a moratorium period. Banks assess creditworthiness and may ask for collateral above certain loan limits. Compare interest rates, processing fees, and repayment terms—many NBFCs and PSU banks provide student-friendly options and tailored EMI structures.`},
+  {id: 'f4', cat:'fees', tags:['waivers','concessions'], q: 'Do colleges offer fee waivers or early-bird discounts?',
+   a: `Some institutes provide early-bird fee concessions, merit-based waivers, or sibling discounts. These offers vary each year and may be contingent on timely payments, excellent academic records, or entrance rankings. Contact the admissions office for transparent info and application deadlines to take advantage of such benefits.`},
+  {id: 'f5', cat:'fees', tags:['cost-benefit'], q: 'How can I calculate ROI (Return on Investment) for an MBA?',
+   a: `ROI considers post-MBA salary uplift, job stability, and long-term career growth relative to fees and living costs. Calculate projected incremental earnings, deduct loan EMIs, and compare with career milestones. Also factor in intangible returns—network, brand value, and entrepreneurial opportunities—when evaluating ROI for your chosen college.`},
+
+  /* EXAMS */
+  {id: 'e1', cat:'exams', tags:['cat','cmat'], q: 'Which entrance exams are commonly accepted for MBA admissions?',
+   a: `Major exams include CAT, CMAT, MAT, XAT, NMAT, SNAP, TANCET, and state-specific tests. Different colleges prioritize different exams; CAT is widely used for top B-schools across India, while state / private colleges may accept CMAT/MAT/TANCET. Always check individual college cutoffs and accepted exam lists before applying.`},
+  {id: 'e2', cat:'exams', tags:['preparation','strategy'], q: 'What is a good preparation strategy for MBA entrance exams?',
+   a: `Start with a diagnostic test to identify weak areas, set a study plan covering Quant, LRDI, VARC (for CAT) or corresponding sections for other exams, and practise with mocks and sectional tests. Time management, accuracy, and regular review of mistakes is essential. Join peer groups or coaching if you need structured guidance and timeline discipline.`},
+  {id: 'e3', cat:'exams', tags:['cutoffs','percentile'], q: 'How are cutoffs and percentiles used in shortlisting?',
+   a: `Colleges use exam percentiles or scores as preliminary filters—these determine shortlisting for GD/PI rounds. Final selection considers entrance score, academic history, work experience, and interview performance. Understanding historical cutoffs helps set realistic target percentiles, but dynamic changes mean you should aim higher to secure options.`},
+  {id: 'e4', cat:'exams', tags:['mock','practice'], q: 'How many mock tests should I take before the actual exam?',
+   a: `Quality over quantity—start with 1–2 mocks monthly, increase to weekly as the exam approaches, and take full-length timed mocks in the final 6–8 weeks. Analyze each mock deeply: error patterns, time spent per section, question selection, and blind spots. Continuous improvement from mocks builds speed and accuracy for the real test.`},
+  {id: 'e5', cat:'exams', tags:['scores','percentile'], q: 'What percentile is considered competitive for top MBA colleges?',
+   a: `For premier institutes (IIMs), percentiles above 95–99 are typically competitive depending on category. For reputed private colleges, a percentile in 80s–90s often secures shortlisting. Percentiles are relative and cutoffs shift yearly; aim for the highest achievable percentile while balancing accuracy and time management.`},
+
+  /* PLACEMENTS */
+  {id: 'p1', cat:'placements', tags:['placement','companies'], q: 'What can I expect from campus placements at a good MBA college?',
+   a: `Good colleges provide structured placement seasons with pre-placement talks, internships, company-specific recruitment, and career support. Average and median packages vary by domain; top recruiters across industries hire for roles in consulting, finance, marketing, analytics, and operations. Career services also assist with resume building, interview prep, and alumni connections.`},
+  {id: 'p2', cat:'placements', tags:['internship','importance'], q: 'How important is the summer internship?',
+   a: `Summer internships are crucial—they offer practical exposure, help build professional experience, and often convert into pre-placement offers (PPOs). Internships are also a significant evaluation metric for recruiters to assess candidates’ fit for full-time roles. Treat internships as extended interviews with deliverables and professional conduct.`},
+  {id: 'p3', cat:'placements', tags:['avg','salary'], q: 'What is the average placement package at mid-tier MBA colleges?',
+   a: `Mid-tier MBA colleges typically report average packages in the range of ₹5–9 LPA, varying by city, industry linkages, and batch performance. Specialized streams like Analytics or Finance may command higher averages. Remember that averages can be skewed by top offers—median salary and job distribution offer a more realistic picture of placement outcomes.`},
+  {id: 'p4', cat:'placements', tags:['preparation','interview'], q: 'How do colleges prepare students for placements?',
+   a: `Placement preparation includes mock interviews, group discussion practice, resume workshops, case-study training, domain-specific certifications, live projects, and industry mentorship. Many colleges invite corporates for seminars and conduct role-play simulations to help students practice behavioral and technical rounds. Active participation accelerates readiness.`},
+  {id: 'p5', cat:'placements', tags:['recruiters','network'], q: 'How important is an alumni network for placements?',
+   a: `An engaged alumni network opens doors to referrals, mentorship, and industry introductions—critical during placement seasons. Alumni who are hiring managers or founders can influence recruitment and internship opportunities. Strong alumni relations often lead to long-term benefits like networking, mentorship, and collaborative ventures beyond initial placements.`},
+
+  /* SPECIALIZATIONS */
+  {id: 's1', cat:'specializations', tags:['finance'], q: 'Which MBA specializations are in demand currently?',
+   a: `High-demand specializations include Business Analytics, Finance, Marketing with digital focus, IT Management, and Strategy / Consulting. Analytics and data-driven roles are rapidly growing across industries, while finance remains steady for corporate banking and investment roles. Choose a domain aligned with your strengths and market trends.`},
+  {id: 's2', cat:'specializations', tags:['marketing','digital'], q: 'Is specialization necessary or is a general MBA better?',
+   a: `Specialization helps build domain expertise and can improve job fit, but foundational management skills are universally valuable. For freshers, a general MBA provides broad exposure; for those aiming to shift into niche roles (analytics, finance), a specialized MBA or certificate courses can accelerate employability. Balance career goals with personal interests.`},
+  {id: 's3', cat:'specializations', tags:['analytics'], q: 'How valuable is an MBA in Business Analytics?',
+   a: `An MBA in Business Analytics blends managerial training with statistical, programming, and visualization skills. It’s valuable because organizations need professionals who can translate data insights into business decisions. Graduates often secure roles like data analyst, analytics consultant, or product analyst with strong demand across tech, consulting, and finance sectors.`},
+  {id: 's4', cat:'specializations', tags:['hr'], q: 'What career paths are available with an MBA in HR?',
+   a: `An MBA in HR prepares you for talent acquisition, organizational development, HR analytics, compensation & benefits, and training & development roles. Modern HR roles also focus on people analytics, employer branding, and strategic workforce planning, making HR graduates key partners in long-term organizational growth and culture management.`},
+  {id: 's5', cat:'specializations', tags:['ops'], q: 'Does Operations Management offer good career prospects?',
+   a: `Operations Management leads to careers in supply chain, logistics, procurement, production planning, and process improvement. With the surge in e-commerce and global supply chains, operations professionals are in demand for optimizing costs, improving efficiency, and managing vendor relationships. Certifications in SCM or Six Sigma complement an MBA well.`},
+
+  /* CAMPUS & FACILITIES */
+  {id: 'c1', cat:'campus', tags:['hostel','accommodation'], q: 'What campus facilities should I look for?',
+   a: `Look for modern classrooms, case-study labs, library access, placement & career labs, strong Wi-Fi, incubation centers, and robust industry tie-ups. Comfortable hostels, food services, sports & recreation facilities and secure transport improve student life. Campus infrastructure contributes to overall learning experience and networking opportunities.`},
+  {id: 'c2', cat:'campus', tags:['labs','resources'], q: 'How important is industry exposure during the course?',
+   a: `Industry exposure through internships, guest lectures, live projects, and corporate visits is vital. It bridges theory and practice, helps students understand real-world challenges, and often leads to recruitment opportunities. Colleges with regular corporate interactions typically provide better placements and practical learning experiences.`},
+  {id: 'c3', cat:'campus', tags:['international','exchange'], q: 'Are international exchange programs useful?',
+   a: `International exchanges offer global exposure, cross-cultural experience, and broader networks—beneficial for careers in multinational companies or global consulting. They can enhance resume value and provide alternative perspectives on business practices. Evaluate partner institutions, costs, and how credits transfer before committing.`},
+  {id: 'c4', cat:'campus', tags:['incubation','startups'], q: 'Does the college support entrepreneurship and startups?',
+   a: `A supportive incubation center, mentorship programs, seed funding, and industry connections are key for aspiring entrepreneurs. Look for accelerator programs, demo days, and alumni founders. Colleges that emphasize entrepreneurship create an ecosystem for idea validation, prototyping, and investor introductions, accelerating startup journeys.`},
+  {id: 'c5', cat:'campus', tags:['safety','studentcare'], q: 'How is student safety and welfare handled on campus?',
+   a: `Top institutions have dedicated student welfare teams, counseling services, grievance redressal, and strict campus safety protocols. They provide health services, anti-ragging cells, and mental health support initiatives. Strong student support frameworks help maintain a safe and productive learning environment.`},
+
+  /* CAREERS & ALUMNI */
+  {id: 'ca1', cat:'careers', tags:['alumni','networking'], q: 'How can I leverage alumni networks effectively?',
+   a: `Engage in alumni events, mentorship programs, and LinkedIn outreach to form meaningful connections. Alumni can offer referrals, career advice, and practical insights into roles and organizations. Maintain professional relationships by offering help in return—networking is a two-way street that grows with consistent interaction over time.`},
+  {id: 'ca2', cat:'careers', tags:['careerchange','transition'], q: 'Can an MBA help me switch careers?',
+   a: `Yes—an MBA equips you with transferable business skills and a platform to pivot into finance, consulting, analytics, or marketing. Complement classroom learning with internships, certifications, and targeted projects—these practical experiences help recruiters see your readiness for a new role despite prior background differences.`},
+  {id: 'ca3', cat:'careers', tags:['entrepreneurship','startup'], q: 'What support is available for MBA entrepreneurs?',
+   a: `Support includes incubators, mentorship from faculty and alumni, seed funding opportunities, legal and financial advice, and pitch events. Business plan competitions and hackathons often provide visibility and traction. Use college resources to validate ideas, recruit co-founders, and secure early-stage customers.`},
+  {id: 'ca4', cat:'careers', tags:['skills','softskills'], q: 'Which soft skills are most valued by recruiters?',
+   a: `Communication, leadership, adaptability, critical thinking, and collaboration are highly valued. Recruiters also seek problem-solving ability, stakeholder management, and negotiation skills. Active participation in teams, clubs, and projects during MBA builds these competencies, which often distinguish top candidates in interviews.`},
+  {id: 'ca5', cat:'careers', tags:['certifications','upskill'], q: 'Should I pursue certifications during or after MBA?',
+   a: `Certifications in analytics, digital marketing, finance modeling, or cloud tools can add practical skills and improve employability. However, choose certifications aligned with your career goals and ensure they complement coursework. Real project experience combined with a relevant certification yields stronger outcomes than certificates alone.`},
+
+  /* HVBS SPECIFIC */
+  {id: 'h1', cat:'hvbs', tags:['hvbs','whyhvbs'], q: 'What sets Happy Valley Business School (HVBS) apart from other MBA colleges?',
+   a: `HVBS emphasizes industry-aligned curriculum, personalized mentoring, strong corporate connect and practical exposure. The campus fosters experiential learning through live projects, internships, and a robust placement cell. With an affordable fee structure and focused career services, HVBS delivers high ROI and individual attention to student growth.`},
+  {id: 'h2', cat:'hvbs', tags:['placements','hvbs'], q: 'How strong are placements at HVBS and which companies visit campus?',
+   a: `HVBS hosts recruiters across finance, FMCG, retail, consulting, analytics, and operations. Placement programs include pre-placement training, resume workshops, and interview preparation. Regular alumni engagement and corporate partnerships ensure a healthy mix of internship and final placement opportunities for deserving candidates.`},
+  {id: 'h3', cat:'hvbs', tags:['faculty','hvbs'], q: 'Tell me about HVBS faculty and industry interaction.',
+   a: `HVBS faculty comprise academic scholars and industry practitioners with experience across sectors. Frequent guest lectures, workshops, and corporate-sponsored labs ensure students get real-world perspectives. Faculty mentorship and project supervision help students apply classroom concepts to practical business challenges.`},
+  {id: 'h4', cat:'hvbs', tags:['scholarship','hvbs'], q: 'Does HVBS offer scholarships or financial assistance?',
+   a: `HVBS provides merit-based scholarships, early-bird discounts, and need-based assistance for deserving students. Additionally, career advancement programs and loan facilitation services guide students through affordable financing. Contact the admissions office for the latest scholarship criteria and application deadlines.`},
+  {id: 'h5', cat:'hvbs', tags:['apply','hvbs'], q: 'How do I apply to HVBS and what are the intake periods?',
+   a: `Applications are accepted via the HVBS admissions portal; intakes typically occur twice a year—main (June/July) and lateral or executive intakes when available. Documents required include academic transcripts, entrance scores, identity proof, and any work experience certificates. Early applications receive priority for scholarships and interviews.`},
+
+  /* EXTRA QUESTIONS (mix across categories to make 50+) */
+  {id: 'x1', cat:'general', tags:['international','mba'], q: 'Can I pursue an MBA abroad after completing an Indian MBA?',
+   a: `Yes—many students pursue global MBAs or exchange programs after an Indian MBA for additional specialization and international exposure. Credits and standing vary by university, so research partner institutions and transfer policies. Consider the cost-benefit and career goals before applying to overseas programs.`},
+  {id: 'x2', cat:'admissions', tags:['transfer','credits'], q: 'Do credits transfer between MBA programs?',
+   a: `Transfer policies depend on the sending and receiving institutions. Universities assess course equivalence and may allow limited credit transfers. Transfers are more common in partnerships and academic collaborations—connect with academic coordinators to understand possibilities and the documentation required for credit recognition.`},
+  {id: 'x3', cat:'fees', tags:['stpd'], q: 'Are there hidden fees besides tuition I should anticipate?',
+   a: `Hidden costs may include hostel charges, deposit, labs, exam revaluation fees, convocation charges, library fines, and certification costs. Additionally, placement-related travel, interview attire, and course materials add to living costs. Ask the admissions team for a detailed fee breakup to plan finances accurately.`},
+  {id: 'x4', cat:'exams', tags:['reservation'], q: 'How do reservation policies affect MBA admissions?',
+   a: `Reservation policies vary by state and institution and may provide seat relaxations for SC/ST/OBC and EWS categories. Some colleges follow government norms while private institutions adhere to their admission policies. Always check institute-specific reservation rules, scholarship eligibility, and supporting documentation requirements.`},
+  {id: 'x5', cat:'placements', tags:['startups','jobs'], q: 'Are MBA graduates able to launch startups immediately after college?',
+   a: `Many MBAs start businesses immediately if they have validated ideas and seed funding. Colleges that offer incubator support, mentor access, and startup networks boost the probability of success. However, early-stage entrepreneurship carries risks—internships and industry experience can refine business models before full-scale launch.`},
+  {id: 'x6', cat:'specializations', tags:['dual','degree'], q: 'Can I pursue dual specializations or minors during MBA?',
+   a: `Some colleges allow dual specialization or elective minors across domains (e.g., Finance + Analytics). This flexibility enables a broader skill set and cross-functional roles. Check the course structure, credit requirements, and workload—effective planning ensures depth in both areas without overextension.`},
+  {id: 'x7', cat:'campus', tags:['placementhelp'], q: 'How do colleges assist students who do not get placed in the first season?',
+   a: `Colleges offer placement support in subsequent waves, career counseling, skill gap training, and interview readiness programs. They may facilitate lateral recruitment, internships, or project-based roles to build experience. Persistent engagement with placement offices and networking often opens alternative opportunities.`},
+  {id: 'x8', cat:'careers', tags:['consulting'], q: 'What career path does consulting offer post-MBA?',
+   a: `Consulting involves problem-solving for businesses across sectors—strategy, operations, or technology consulting roles are common. Entry-level roles require strong analytical, communication, and case-study skills. Consulting often provides steep learning curves, industry exposure, and potential for rapid career advancement.`},
+  {id: 'x9', cat:'hvbs', tags:['placements','toproles'], q: 'What roles do HVBS graduates typically take up after graduation?',
+   a: `HVBS graduates work in marketing, sales, analytics, finance, operations, and human resources, depending on specialization and internships. The institute emphasizes practical skills and corporate readiness, enabling students to adapt quickly in roles that require cross-functional collaboration and problem-solving.`},
+  {id: 'x10', cat:'general', tags:['continuing','education'], q: 'Is continuous learning necessary after MBA?',
+   a: `Yes—business landscapes evolve rapidly, so continuous learning through executive education, certifications, and on-the-job experience keeps skills relevant. Stay updated on industry tools, analytics platforms, and leadership practices; continuous upskilling helps sustain long-term career growth and adaptability.`}
+];
+
+/* -------------------------
+   Rendering & Interactions
+   ------------------------- */
+
+const faqListEl = document.getElementById('faqList');
+const searchMain = document.getElementById('searchMain');
+const searchSmall = document.getElementById('searchSmall');
+const categoryButtons = document.querySelectorAll('.cat-btn');
+const selectAllVisibleBtn = document.getElementById('selectAllVisible');
+const deselectAllBtn = document.getElementById('deselectAll');
+const printSelectedBtn = document.getElementById('printSelected');
+const emptyEl = document.getElementById('empty');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const whatsappLink = document.getElementById('whatsappLink');
+
+let CURRENT_CATEGORY = 'all';
+let VISIBLE_FAQS = []; // ids
+let SELECTED = new Set();
+
+function buildFAQItem(f){
+  const div = document.createElement('article');
+  div.className = 'faq-item fade-in';
+  div.dataset.id = f.id;
+  div.dataset.cat = f.cat;
+  div.dataset.tags = (f.tags || []).join(' ');
+
+  div.innerHTML = `
+    <div class="check-wrap">
+      <input type="checkbox" class="selchk" aria-label="SelectFAQ:${escapeHtml(f.q)}" />
+    </div>
+    <div>
+      <div class="question">
+        <div class="q-left">
+          <div style="min-width:40px">
+            <div class="badge">${f.cat.toUpperCase()}</div>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex; justify-content:space-between;align-items:flex-start;gap:10px">
+              <div style="max-width:calc(100% - 160px)">
+                <span class="qtext">${escapeHtml(f.q)}</span>
+              </div>
+            </div>
+            <div class="q-meta">Tags: ${ (f.tags || []).join(' • ') }</div>
+          </div>
+        </div>
+
+        <div class="faq-actions" role="group" aria-label="faq-actions">
+          <button class="copy-btn" title="Copy question">Copy</button>
+          <button class="open-btn" title="Open / Close">Open</button>
+          <button class="share-btn" title="Share">Share</button>
+        </div>
+      </div>
+
+      <div class="answer">${escapeHtml(f.a).replace(/\n/g,'<br>')}</div>
+    </div>
+  `;
+
+  /* checkbox handling */
+  const chk = div.querySelector('.selchk');
+  chk.addEventListener('change', (e)=>{
+    if(e.target.checked) SELECTED.add(f.id); else SELECTED.delete(f.id);
+    updateActionButtons();
+  });
+
+  /* open/close */
+  const openBtn = div.querySelector('.open-btn');
+  openBtn.addEventListener('click', ()=> toggleOpen(div) );
+
+  /* copy question */
+  const copyBtn = div.querySelector('.copy-btn');
+  copyBtn.addEventListener('click', ()=> {
+    navigator.clipboard?.writeText(f.q).then(()=> {
+      copyBtn.textContent = 'Copied';
+      setTimeout(()=> copyBtn.textContent='Copy',900);
+    }).catch(()=> alert('Copy not supported'));
+  });
+
+  /* share -> open mailto with Q + answer */
+  const shareBtn = div.querySelector('.share-btn');
+  shareBtn.addEventListener('click', ()=>{
+    const subject = encodeURIComponent('FAQ: ' + f.q);
+    const body = encodeURIComponent(`${f.q}\n\n${f.a}\n\n— Shared from HVBS FAQ`);
+    window.open(`mailto:?subject=${subject}&body=${body}`, '_blank');
+  });
+
+  return div;
+}
+
+function renderAll(){
+  faqListEl.innerHTML = '';
+  const q = (searchMain.value || '').trim().toLowerCase();
+  const qsmall = (searchSmall.value || '').trim().toLowerCase();
+  VISIBLE_FAQS = [];
+
+  FAQS.forEach(f => {
+    // category filter
+    if(CURRENT_CATEGORY !== 'all' && f.cat !== CURRENT_CATEGORY) return;
+    // search filters (both main and small)
+    const hay = (f.q + ' ' + f.a + ' ' + (f.tags||[]).join(' ')).toLowerCase();
+    if(q && !hay.includes(q)) return;
+    if(qsmall && !hay.includes(qsmall)) return;
+
+    VISIBLE_FAQS.push(f.id);
+    faqListEl.appendChild(buildFAQItem(f));
+  });
+
+  emptyEl.style.display = VISIBLE_FAQS.length ? 'none' : 'block';
+  updateSelectAllVisible();
+  updateActionButtons();
+}
+
+/* toggle open/close a faq node */
+function toggleOpen(node){
+  const open = node.classList.toggle('open');
+  const btn = node.querySelector('.open-btn');
+  btn.textContent = open ? 'Close' : 'Open';
+}
+
+/* Expand all visible */
+function expandAllVisible(){
+  faqListEl.querySelectorAll('.faq-item').forEach(node=>{
+    if(!node.classList.contains('open')){
+      node.classList.add('open');
+      node.querySelector('.open-btn').textContent = 'Close';
+    }
+  });
+}
+/* Collapse all visible */
+function collapseAllVisible(){
+  faqListEl.querySelectorAll('.faq-item').forEach(node=>{
+    if(node.classList.contains('open')){
+      node.classList.remove('open');
+      node.querySelector('.open-btn').textContent = 'Open';
+    }
+  });
+}
+
+/* Category selection */
+categoryButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    categoryButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    CURRENT_CATEGORY = btn.dataset.cat;
+    renderAll();
+    window.scrollTo({top:120, behavior:'smooth'});
+  });
+});
+
+/* Search inputs */
+searchMain.addEventListener('input', debounce(()=> renderAll(), 220));
+searchSmall.addEventListener('input', debounce(()=> renderAll(), 220));
+
+/* Select all visible */
+selectAllVisibleBtn.addEventListener('click', ()=>{
+  faqListEl.querySelectorAll('.faq-item').forEach(node=>{
+    const chk = node.querySelector('.selchk');
+    if(chk && !chk.checked){
+      const id = node.dataset.id;
+      chk.checked = true; SELECTED.add(id);
+    }
+  });
+  updateActionButtons();
+});
+deselectAllBtn.addEventListener('click', ()=>{
+  faqListEl.querySelectorAll('.faq-item').forEach(node=>{
+    const chk = node.querySelector('.selchk');
+    if(chk && chk.checked){
+      chk.checked = false; SELECTED.delete(node.dataset.id);
+    }
+  });
+  updateActionButtons();
+});
+
+/* print selected */
+printSelectedBtn.addEventListener('click', ()=>{
+  if(SELECTED.size === 0){ alert('Select at least 1 FAQ to print'); return; }
+  const toPrint = Array.from(SELECTED);
+  // open new window with selected FAQs
+  const doc = document.open();
+  const html = buildPrintHTML(toPrint);
+  const nw = window.open('', '_blank');
+  nw.document.write(html);
+  nw.document.close();
+});
+
+/* update action buttons based on selection */
+function updateActionButtons(){
+  const n = SELECTED.size;
+  printSelectedBtn.textContent = n ? `Print Selected (${n})` : 'Print Selected';
+}
+
+/* select all visible state helper */
+function updateSelectAllVisible(){
+  // (not implementing indeterminate state in UI, but ensures SELECTED is in sync for visible)
+  const visibleIds = new Set(VISIBLE_FAQS);
+  // remove selected not visible
+  SELECTED.forEach(id => { if(!visibleIds.has(id)) SELECTED.delete(id) });
+  updateActionButtons();
+}
+
+
+/* Scroll top */
+const scrollTopEl = document.querySelector('.scroll-top');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 240) scrollTopEl.style.display = 'block'; else scrollTopEl.style.display = 'none';
+});
+document.getElementById('scrollTopBtn').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}) );
+
+/* whatsapp link */
+function setupWhatsApp(){
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
+  whatsappLink.href = url;
+  whatsappLink.setAttribute('aria-label', 'Chat with HVBS on WhatsApp');
+}
+
+/* helper: build print HTML */
+function buildPrintHTML(ids){
+  const items = FAQS.filter(f => ids.includes(f.id));
+  let inner = `<html><head><meta charset="utf-8"><title>Selected FAQs</title><style>
+    body{font-family:Arial, sans-serif;padding:24px;color:#111} h2{color:#193a9c}
+    .faq{margin-bottom:18px;border-bottom:1px solid #eee;padding-bottom:12px}
+    .q{font-weight:700}
+    </style></head><body><h1>Selected FAQs — HVBS</h1>`;
+  items.forEach(it=>{
+    inner += `<div class="faq"><div class="q">${escapeHtml(it.q)}</div><div class="a" style="margin-top:8px">${escapeHtml(it.a).replace(/\n/g,'<br>')}</div></div>`;
+  });
+  inner += `</body></html>`;
+  return inner;
+}
+
+/* Utility: escape HTML for safe insertion */
+function escapeHtml(txt){
+  return (txt+'').replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+
+/* debounce */
+function debounce(fn, wait){ let t; return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn.apply(this,args), wait); }}
+
+/* share on load */
+setupWhatsApp();
+
+/* initial render */
+renderAll();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MBA Entrance Exams — HVBS Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent-start:#193a9c;
+    --accent-end:#23146a;
+    --muted:#6b7280;
+    --bg:#f6f7ff;
+    --card:#fff;
+    --glass:rgba(3,17,66,0.04);
+    --max-w:1200px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial; background:var(--bg); color:#081026;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.45;
+  }
+
+  /* Top header */
+  .topbar{
+    background: linear-gradient(135deg,var(--accent-start),var(--accent-end));
+    color:#fff;padding:26px 18px; box-shadow:0 12px 40px rgba(25,58,156,0.12);
+  }
+  .topbar .inner{ max-width:var(--max-w); margin:0 auto; display:flex;align-items:center;justify-content:space-between; gap:12px; flex-wrap:wrap }
+  .brand{ display:flex; gap:14px; align-items:center }
+  .logo{ width:64px;height:64px;border-radius:12px; display:grid;place-items:center;font-weight:800;color:#fff;background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.06) }
+  .brand h1{ margin:0; font-size:22px; font-weight:800 }
+  .brand p{ margin:0; font-size:13px; opacity:0.95 }
+
+  .top-actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+  .top-actions .btn{ padding:10px 12px; border-radius:10px; font-weight:700; border:1px solid rgba(255,255,255,0.12); color:#fff; background:transparent; cursor:pointer }
+
+  /* Layout */
+  .wrap{ max-width:var(--max-w); margin:26px auto; padding:0 18px; display:grid; grid-template-columns: 300px 1fr; gap:20px; }
+  @media (max-width:980px){ .wrap{ grid-template-columns: 1fr } }
+
+  /* Sidebar */
+  .sidebar{ position:sticky; top:26px; background:linear-gradient(180deg, rgba(25,58,156,0.04), rgba(35,20,106,0.02)); padding:16px; border-radius:12px; border:1px solid rgba(25,58,156,0.06); box-shadow:0 12px 30px rgba(2,6,23,0.04); }
+  .sidebar h3{ margin:6px 0 12px; color:var(--accent-end) }
+  .filter-row{ display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap }
+  .filter-row input, .filter-row select{ padding:10px 12px; border-radius:10px; border:1px solid rgba(15,23,42,0.06); min-width:140px; background:#fff }
+  .badge{ display:inline-block; padding:6px 10px; background:linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:#fff; border-radius:999px; font-weight:700; font-size:13px }
+
+  /* Main content */
+  .main{ display:flex; flex-direction:column; gap:18px }
+  .controls{ display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap }
+  .search{ flex:1; min-width:260px }
+  .search input{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(15,23,42,0.06); background:#fff; font-size:15px }
+  .controls .actions{ display:flex; gap:8px; align-items:center }
+  .action-btn{ padding:10px 12px; border-radius:10px; background:#fff; border:1px solid rgba(15,23,42,0.06); font-weight:700; cursor:pointer }
+  .action-btn.primary{ background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); color:#fff; border:none }
+
+  /* Grid of exams */
+  .grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:16px }
+  @media (max-width:980px){ .grid{ grid-template-columns:1fr } }
+
+  .exam-card{
+    background:var(--card); padding:18px; border-radius:12px; box-shadow:0 12px 30px rgba(2,6,23,0.04);
+    border:1px solid rgba(15,23,42,0.03); transition:all .18s; display:flex; gap:12px; align-items:flex-start;
+  }
+  .exam-card:hover{ transform:translateY(-6px); box-shadow:0 18px 50px rgba(2,6,23,0.08) }
+  .exam-logo{ width:70px; height:70px; border-radius:10px; background:linear-gradient(135deg, rgba(25,58,156,0.08), rgba(35,20,106,0.06)); display:grid; place-items:center; font-weight:800; color:var(--accent-end) }
+  .exam-body{ flex:1 }
+  .exam-title{ display:flex; justify-content:space-between; gap:8px; align-items:start }
+  .exam-title h3{ margin:0; font-size:18px; color:var(--accent-end) }
+  .exam-meta{ font-size:13px; color:var(--muted); margin-top:6px }
+  .exam-desc{ margin-top:10px; color:#111827; font-size:14px; line-height:1.6 }
+  .exam-footer{ display:flex; gap:8px; align-items:center; margin-top:12px }
+  .pill{ padding:8px 10px; background:#f3f6ff; border-radius:8px; font-weight:700; font-size:13px; color:var(--accent-end); border:1px solid rgba(25,58,156,0.06) }
+
+  .card-actions{ margin-left:auto; display:flex; gap:8px; align-items:center }
+  .view-btn{ padding:10px 12px; border-radius:10px; border:none; background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); color:#fff; font-weight:700; cursor:pointer }
+  .bookmark-btn{ background:transparent; border:1px solid rgba(15,23,42,0.06); padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:700 }
+
+  /* Modal details */
+  .modal{ position:fixed; inset:0; background:rgba(2,6,23,0.5); display:none; z-index:1200; align-items:center; justify-content:center; padding:20px }
+  .modal-panel{ width:100%; max-width:980px; max-height:88vh; overflow:auto; background:var(--card); border-radius:12px; padding:18px; box-shadow:0 30px 80px rgba(2,6,23,0.5) }
+  .modal-head{ display:flex; gap:12px; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(15,23,42,0.04); padding-bottom:12px }
+  .modal-body{ padding-top:12px; display:grid; grid-template-columns: 1fr 320px; gap:18px }
+  @media (max-width:980px){ .modal-body{ grid-template-columns:1fr } }
+  .modal-side{ background:#f8f9ff; padding:12px; border-radius:10px; border:1px solid rgba(25,58,156,0.04) }
+
+  /* small utilities */
+  .note{ color:var(--muted); font-size:13px }
+  .whatsapp-fab{ position:fixed; right:18px; bottom:18px; z-index:1400 }
+  .whatsapp-fab a{ display:flex; gap:10px; align-items:center; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; padding:12px 16px; border-radius:999px; text-decoration:none; box-shadow:0 12px 36px rgba(18,139,126,0.18); font-weight:800 }
+
+  /* responsive */
+  @media (max-width:560px){
+    .exam-title h3{ font-size:16px }
+    .exam-logo{ width:60px;height:60px }
+    .topbar .inner{ flex-direction:column; align-items:flex-start }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="inner">
+      <div class="brand">
+        <div class="logo">HVBS</div>
+        <div>
+          <h1>Entrance Exams — MBA (Complete Guide)</h1>
+          <p>Everything you need: pattern, eligibility, important dates, prep tips & which colleges accept each exam.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" onclick="document.getElementById('search').focus()">Search Exams</button>
+        <button class="btn" onclick="window.print()">Print Page</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="wrap">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Exam filters">
+      <h3>Filter & Quick Tools</h3>
+
+      <div style="margin-bottom:10px">
+        <label class="note">Search</label>
+        <div style="margin-top:8px"><input id="search" placeholder="Type exam name, topic, college..." /></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="note">Frequency</label>
+        <div class="filter-row">
+          <select id="filterFreq">
+            <option value="">All</option>
+            <option value="annual">Annual</option>
+            <option value="biannual">Bi-Annual</option>
+            <option value="multiple">Multiple</option>
+            <option value="rolling">Rolling</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="note">Mode</label>
+        <div class="filter-row">
+          <select id="filterMode">
+            <option value="">All</option>
+            <option value="online">Online (Computer)</option>
+            <option value="offline">Offline</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="note">Difficulty</label>
+        <div class="filter-row">
+          <select id="filterDiff">
+            <option value="">Any</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="note">Sort</label>
+        <div class="filter-row">
+          <select id="sortBy">
+            <option value="">Default</option>
+            <option value="name-asc">Name A–Z</option>
+            <option value="freq">Frequency</option>
+            <option value="difficulty">Difficulty</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <button class="badge" id="showAll">Show All Exams</button>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="note">Tip: Click "View Details" on any exam card for full syllabus, pattern, eligibility and prep tips.</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <div class="controls">
+        <div class="search">
+          <input id="searchLarge" placeholder="Search exams, e.g. 'CAT', 'Quant', 'IIFT', 'TANCET'">
+        </div>
+        <div class="actions">
+          <button class="action-btn" id="clearFilters">Clear Filters</button>
+          <button class="action-btn primary" id="exportShortlist">Export Shortlist</button>
+        </div>
+      </div>
+
+      <section id="grid" class="grid" aria-live="polite">
+        <!-- Exam cards injected here -->
+      </section>
+
+      <div class="note" id="countNote" style="margin-top:6px"></div>
+
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="m-title" style="margin:0;color:var(--accent-end)"></h2>
+          <div class="note" id="m-sub"></div>
+        </div>
+        <div>
+          <button class="action-btn" id="m-bookmark">Bookmark</button>
+          <button class="action-btn" id="m-openlink">Official Site</button>
+          <button class="action-btn" id="m-close">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <h3 style="margin-top:6px">Overview</h3>
+          <p id="m-overview" class="note" style="color:#111827"></p>
+
+          <h3>Pattern & Sections</h3>
+          <div id="m-pattern" style="color:#111827"></div>
+
+          <h3 style="margin-top:12px">Eligibility</h3>
+          <div id="m-elig" class="note" style="color:#111827"></div>
+
+          <h3 style="margin-top:12px">Important Dates & Registration</h3>
+          <div id="m-dates" class="note" style="color:#111827"></div>
+
+          <h3 style="margin-top:12px">Prep Tips</h3>
+          <div id="m-tips" style="color:#111827"></div>
+        </div>
+
+        <aside class="modal-side">
+          <div style="margin-bottom:12px"><strong>Accepted by</strong><div id="m-accepted" class="note"></div></div>
+          <div style="margin-bottom:12px"><strong>Fee Estimate</strong><div id="m-fee" class="note"></div></div>
+          <div style="margin-bottom:12px"><strong>Mode</strong><div id="m-mode" class="note"></div></div>
+          <div style="margin-bottom:12px"><strong>Difficulty</strong><div id="m-diff" class="note"></div></div>
+          <div style="margin-top:10px">
+            <button class="action-btn primary" id="m-apply">Apply / Register</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp CTA -->
+  <div class="whatsapp-fab" title="Chat on WhatsApp">
+    <a id="waLink" href="#" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17.472 14.382c-.297-.149-1.758-.866-2.03-.966-.273-.099-.472-.148-.672.15-.199.297-.768.966-.942 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.884-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.607.134-.133.298-.347.447-.52.149-.173.198-.297.298-.496.099-.198.05-.372-.025-.52-.075-.149-.672-1.618-.92-2.218-.242-.583-.487-.504-.672-.513l-.572-.01c-.199 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.71.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.412.248-.693.248-1.287.173-1.412-.074-.124-.273-.198-.57-.347z" fill="#fff"/></svg>
+      <span style="margin-left:8px;color:#fff;font-weight:800">WhatsApp</span>
+    </a>
+  </div>
+
+<script>
+/* ======= Configuration ======= */
+const WHATSAPP_NUMBER = '919999999999'; // replace with your number
+const WHATSAPP_TEXT = encodeURIComponent('Hello HVBS team, I need guidance on MBA entrance exams.');
+
+/* ======= Exam Data ======= 
+   Each object includes:
+   id, name, shortDesc (3+ lines), frequency, mode, difficulty, accepted (string), fee, official, pattern (HTML), eligibility, dates, tips
+*/
+const EXAMS = [
+  {
+    id:'cat',
+    name:'CAT (Common Admission Test)',
+    shortDesc: `CAT is the premier national-level management entrance; highly competitive and critical for admission into the IIMs and many top B-schools. The exam tests Quantitative Ability, Data Interpretation & Logical Reasoning, and Verbal Ability and Reading Comprehension through sectional timed slots.`,
+    frequency:'annual',
+    mode:'online',
+    difficulty:'high',
+    accepted:'IIMs, XLRI (via XAT for some), top NITs & private B-schools',
+    fee:'₹2000–₹2500 (approx)',
+    official:'https://iimcat.ac.in',
+    pattern:
+      `<ul><li>Sections: VARC, DILR, QA</li>
+       <li>Duration: 2 hours (varies by year, usually 120 minutes total across sections)</li>
+       <li>Question type: MCQs and non-MCQs; sectional time limits</li></ul>`,
+    eligibility: 'Bachelor\'s degree with minimum marks as per participating Institutes; work experience helps in some admissions.',
+    dates: 'Registration: Jul–Sep (varies). Exam: Nov (typically). Admit cards & result dates vary each year.',
+    tips: `<ol><li>Master fundamentals in QA and verbal RC; consistent topic-wise practice matters.</li>
+           <li>Practice full-length mocks in timed conditions; analyze weak areas and improve accuracy.</li>
+           <li>Develop a test-taking strategy—question selection is as crucial as speed.</li></ol>`
+  },
+
+  {
+    id:'xat',
+    name:'XAT (Xavier Aptitude Test)',
+    shortDesc: `XAT is held by XLRI and widely accepted by several excellent B-schools. It includes decision-making (unique to XAT), quantitative ability, verbal ability, and abstract reasoning, often with a slightly different structure and negative marking patterns to watch.`,
+    frequency:'annual',
+    mode:'online',
+    difficulty:'high',
+    accepted:'XLRI, XIMB, NMIMS, IMT, and many private B-schools',
+    fee:'₹2000–₹2500 (approx)',
+    official:'https://www.xatonline.in',
+    pattern:`<ul><li>Sections: Verbal & LR, Decision Making, Quantitative Ability & Data Interpretation, General Knowledge (may be subjective)</li>
+             <li>Duration: ~3 hours (includes essay/essay replaced by other components sometimes)</li></ul>`,
+    eligibility:'Bachelor\'s degree from a recognized university; work experience may be valued by some institutions.',
+    dates:'Registration: Sep–Nov. Exam: Jan (varies). Check official window each year.',
+    tips:`<ol><li>Practice decision-making cases and logical puzzles—XAT emphasises this area.</li>
+           <li>Keep updated on GK for the subjective/general knowledge paper where applicable.</li>
+           <li>Take sectional mocks and simulate the longer duration.</li></ol>`
+  },
+
+  {
+    id:'cmat',
+    name:'CMAT (Common Management Admission Test)',
+    shortDesc: `CMAT is a national-level MBA entrance conducted by NTA. It evaluates Quantitative Techniques, Logical Reasoning, Language Comprehension, and General Awareness. CMAT is popular with many private and government-affiliated B-schools for its wide acceptance and predictable format.`,
+    frequency:'annual',
+    mode:'online',
+    difficulty:'medium',
+    accepted:'Many private B-schools, state colleges and AICTE-affiliated institutes',
+    fee:'₹1500–₹2000 (approx)',
+    official:'https://www.ntacmat.nic.in',
+    pattern:`<ul><li>Sections: Quant, LR, Verbal, GK</li>
+             <li>Duration: 3 hours (varies by year)</li></ul>`,
+    eligibility:'Graduate degree from a recognized university; final-year students may be eligible to apply.',
+    dates:'Registration windows typically open months before the exam—the exam date changes annually.',
+    tips:`<ol><li>Revise basics thoroughly: arithmetic, algebra, English fundamentals and current affairs.</li>
+           <li>Time management in GK and LR sections is essential—practice mixed-section mocks.</li>
+           <li>Use NTA mock tests to get familiar with interface and question types.</li></ol>`
+  },
+
+  {
+    id:'mat',
+    name:'MAT (Management Aptitude Test)',
+    shortDesc: `MAT is conducted multiple times a year and is accepted by hundreds of B-schools across India. It is friendly for working professionals and freshers and includes sections on language comprehension, mathematical skills, and data analysis among others.`,
+    frequency:'multiple',
+    mode:'both',
+    difficulty:'medium',
+    accepted:'Many private and state-level B-schools across India',
+    fee:'₹1550–₹2200 per attempt (approx)',
+    official:'https://mat.aima.in',
+    pattern:`<ul><li>Sections: Language, Intelligence & Critical Reasoning, Mathematical Skills, Data Analysis, Indian & Global Environment</li>
+             <li>Duration: 2.5 hours</li></ul>`,
+    eligibility:'Bachelor\'s degree; working professionals often use MAT for multiple attempts to improve scores.',
+    dates:'Offered several times a year—check AIMA for scheduled cycles.',
+    tips:`<ol><li>Leverage multiple attempts to improve—focus on consistent mock practice.</li>
+           <li>Brush up on data interpretation and arithmetic speed for quick scoring.</li>
+           <li>Revise vocabulary and reading comprehension strategies for immediate gains.</li></ol>`
+  },
+
+  {
+    id:'nmat',
+    name:'NMAT (Narsee Monjee Management Aptitude Test)',
+    shortDesc: `NMAT allows multiple attempts in a testing window and is used by top B-schools like NMIMS. It tests quantitative, logical, and verbal skills with a predictable format—good for timed practice and strategy building.`,
+    frequency:'multiple',
+    mode:'online',
+    difficulty:'medium',
+    accepted:'NMIMS and several participating colleges across India and internationally',
+    fee:'₹2000–₹3000 (approx)',
+    official:'https://www.nmat.org',
+    pattern:`<ul><li>Sections: Language, Quantitative Skills, Logical Reasoning</li>
+             <li>Duration: ~2 hours (sectional time limit applies)</li></ul>`,
+    eligibility:'Graduate degree required; check institute-specific eligibility for special programs.',
+    dates:'Window-based registration with candidate-selectable dates—check official portal annually.',
+    tips:`<ol><li>Practice sectional time management—NMAT is sectional with fixed times per section.</li>
+           <li>Use previous year mocks for familiarization; accuracy in quant yields better ROI.</li>
+           <li>Keep calm on test day; choose attempt dates where you are best prepared.</li></ol>`
+  },
+
+  {
+    id:'snap',
+    name:'SNAP (Symbiosis National Aptitude Test)',
+    shortDesc: `SNAP is the gateway to Symbiosis institutes and several affiliated colleges. It emphasizes speed and accuracy in verbal, logical, and quantitative areas, followed by GD/PI stages for final selection in Symbiosis institutes.`,
+    frequency:'annual',
+    mode:'online',
+    difficulty:'medium',
+    accepted:'Symbiosis institutes (SIBM, SCMHRD, etc.) and partner colleges',
+    fee:'₹1700–₹2000 (approx)',
+    official:'https://www.snaptest.org',
+    pattern:`<ul><li>Sections: General English, Quantitative, Analytical & Logical Reasoning, Current Affairs</li>
+             <li>Duration: 60 minutes (varies by year)</li></ul>`,
+    eligibility:'Bachelor\'s degree from a recognized university; check specific institute eligibility.',
+    dates:'Usually conducted in December; registration windows vary annually.',
+    tips:`<ol><li>Practice high-intensity sectional tests; SNAP is usually short and fast-paced.</li>
+           <li>Build speed with mock timers and adopt a strict selection strategy on test day.</li>
+           <li>Post-test, prepare for GD/PI with focus on communication & business awareness.</li></ol>`
+  },
+
+  {
+    id:'tancet',
+    name:'TANCET (Tamil Nadu Common Entrance Test)',
+    shortDesc: `TANCET is a state-level MBA entry test for Tamil Nadu. It is accepted by government and private colleges in the state and focuses on Quant, Reasoning, English and Economics/Business knowledge depending on the year’s pattern.`,
+    frequency:'annual',
+    mode:'online',
+    difficulty:'medium',
+    accepted:'Colleges across Tamil Nadu (state universities and affiliated management colleges)',
+    fee:'₹1000–₹1500 (approx)',
+    official:'https://www.tn.gov.in or Anna University portals',
+    pattern:`<ul><li>Sections usually include Quantitative Ability, Reasoning, English and either Business/Economics</li>
+             <li>Duration: ~2 hours</li></ul>`,
+    eligibility:'Graduation from a recognized university; domicile/reservation rules apply for state quotas.',
+    dates:'Typically held once a year—check state announcements and Anna University for dates.',
+    tips:`<ol><li>Practice state-level previous papers and focus on time management for all sections.</li>
+           <li>Understand state quota rules and counseling process for seat allocation post-exam.</li>
+           <li>Prepare basic business awareness topics if applicable for the test paper.</li></ol>`
+  },
+
+  {
+    id:'kmat',
+    name:'KMAT (Karnataka Management Aptitude Test)',
+    shortDesc: `KMAT is used by several Karnataka management colleges and offers multiple slots. It is user-friendly for regional aspirants and measures verbal, quantitative, and logical reasoning capabilities that are typical of state-level management exams.`,
+    frequency:'multiple',
+    mode:'online',
+    difficulty:'medium',
+    accepted:'Karnataka private and some public B-schools (many accept KMAT scores)',
+    fee:'₹1000–₹2000 (approx)',
+    official:'https://www.kmatindia.com',
+    pattern:`<ul><li>Sections: Verbal Ability, Quantitative Ability, Logical Reasoning</li>
+             <li>Duration: ~2 hours</li></ul>`,
+    eligibility:'Graduation from a recognized university; check institute-specific cutoffs and reservations.',
+    dates:'Multiple windows—check official KMAT notification for cycles.',
+    tips:`<ol><li>Practice regional past papers to understand common question patterns and cutoffs.</li>
+           <li>Focus on problem-solving speed for quantitative and logical sections.</li>
+           <li>Use mock tests to refine question selection strategy.</li></ol>`
+  },
+
+  {
+    id:'atma',
+    name:'ATMA (AIMS Test for Management Admissions)',
+    shortDesc: `ATMA is managed by AIMS and is accepted by many management institutes. It focuses on verbal, analytical, and quantitative abilities with multiple test dates—helpful for aspirants aiming at a wide range of private colleges.`,
+    frequency:'multiple',
+    mode:'online',
+    difficulty:'medium',
+    accepted:'Various private B-schools and state institutions (check institute lists)',
+    fee:'₹1600–₹2100 (approx)',
+    official:'https://www.atmaaims.com',
+    pattern:`<ul><li>Sections: Analytical Reasoning, Verbal, Quantitative</li>
+             <li>Duration: ~3 hours (varies by cycle)</li></ul>`,
+    eligibility:'Graduate degree; final-year students often allowed subject to proof of qualification.',
+    dates:'Conducted several times a year—see official windows for registration & exam dates.',
+    tips:`<ol><li>Take multiple mock tests across cycles to compare improvements across attempts.</li>
+           <li>Focus on accuracy in analytical sections rather than attempting excessive questions.</li>
+           <li>Plan attempts around peak preparation weeks for best performance.</li></ol>`
+  },
+
+  {
+    id:'gmat',
+    name:'GMAT (Graduate Management Admission Test)',
+    shortDesc: `GMAT is an international-level management entrance accepted by top global and Indian management programs. It’s computer-adaptive and focuses on Quant, Verbal, Integrated Reasoning and Analytical Writing, ideal for aspirants targeting global MBA programs.`,
+    frequency:'rolling',
+    mode:'online',
+    difficulty:'high',
+    accepted:'Global business schools (including many Indian schools for international programs)',
+    fee:'USD ~275 (region-dependent)',
+    official:'https://www.mba.com',
+    pattern:`<ul><li>Sections: Analytical Writing, Integrated Reasoning, Quantitative, Verbal</li>
+             <li>Duration: ~3.5 hours; computer adaptive—question difficulty adapts to responses</li></ul>`,
+    eligibility:'Bachelor\'s degree; some global programs prefer work experience for admissions.',
+    dates:'Computer-based testing with available windows all year; schedule via official portal.',
+    tips:`<ol><li>Understand computer-adaptive testing and focus on consistent accuracy across sections.</li>
+           <li>Practice Integrated Reasoning and Analytical Writing; both add value particularly for global schools.</li>
+           <li>Plan test dates to allow application timelines for target universities.</li></ol>`
+  },
+
+  {
+    id:'gre',
+    name:'GRE (Graduate Record Examination)',
+    shortDesc: `GRE is widely accepted for global MBA and Master's programs and is useful for applicants keeping options open across STEM and management programs. It tests Verbal Reasoning, Quantitative Reasoning and Analytical Writing and offers flexible scheduling.`,
+    frequency:'rolling',
+    mode:'online',
+    difficulty:'high',
+    accepted:'Many global MBA & MS programs (some Indian programs accept GRE too)',
+    fee:'USD ~220 (region-dependent)',
+    official:'https://www.ets.org/gre',
+    pattern:`<ul><li>Sections: Verbal, Quant, Analytical Writing</li>
+             <li>Duration: ~3 hours 45 minutes; adaptive sections</li></ul>`,
+    eligibility:'Open to graduates; used widely for graduate and some business programs globally.',
+    dates:'Offered year-round; check ETS for booking slots and test centers/online-proctoring options.',
+    tips:`<ol><li>Pick GRE if applying to a mix of business and technical programs—it maximizes options.</li>
+           <li>Work on high-level verbal reasoning and vocabulary while strengthening quant fundamentals.</li>
+           <li>Simulate adaptive conditions in practice tests for accurate performance metrics.</li></ol>`
+  },
+
+  {
+    id:'iift',
+    name:'IIFT Entrance Exam (Indian Institute of Foreign Trade)',
+    shortDesc: `IIFT exam is specific to the Indian Institute of Foreign Trade and tests Quant, Verbal, DI & LR with an emphasis on GK and business awareness. It’s a targeted exam for IIFT’s specialized international business program.`,
+    frequency:'annual',
+    mode:'online',
+    difficulty:'high',
+    accepted:'IIFT New Delhi, IIFT Kolkata (for MBA-IB and related programs)',
+    fee:'₹3000–₹3500 (approx)',
+    official:'https://iift.nta.nic.in',
+    pattern:`<ul><li>Sections: Quant, Verbal, DI & LR, General Knowledge</li>
+             <li>Duration: ~2 hours (check official notification)</li></ul>`,
+    eligibility:'Bachelor\'s degree from a recognized university; specific cut-offs may vary year-on-year.',
+    dates:'Register when NTA announces the IIFT window—usually once a year in the latter half.',
+    tips:`<ol><li>Focus on business GK and current affairs along with usual QA and verbal prep.</li>
+           <li>Practice sectional mocks replicating the IIFT timing pattern.</li>
+           <li>Hone speed in DI & LR as they can be decisive for overall score.</li></ol>`
+  }
+];
+
+/* ======= State ======= */
+let shortlist = new Set();
+
+/* ======= DOM refs ======= */
+const gridEl = document.getElementById('grid');
+const searchEl = document.getElementById('search');
+const searchLarge = document.getElementById('searchLarge');
+const filterFreq = document.getElementById('filterFreq');
+const filterMode = document.getElementById('filterMode');
+const filterDiff = document.getElementById('filterDiff');
+const sortBy = document.getElementById('sortBy');
+const clearFilters = document.getElementById('clearFilters');
+const exportShortlistBtn = document.getElementById('exportShortlist');
+const countNote = document.getElementById('countNote');
+
+/* Modal refs */
+const modal = document.getElementById('modal');
+const mTitle = document.getElementById('m-title');
+const mSub = document.getElementById('m-sub');
+const mOverview = document.getElementById('m-overview');
+const mPattern = document.getElementById('m-pattern');
+const mElig = document.getElementById('m-elig');
+const mDates = document.getElementById('m-dates');
+const mTips = document.getElementById('m-tips');
+const mAccepted = document.getElementById('m-accepted');
+const mFee = document.getElementById('m-fee');
+const mMode = document.getElementById('m-mode');
+const mDiff = document.getElementById('m-diff');
+const mOpenlink = document.getElementById('m-openlink');
+const mClose = document.getElementById('m-close');
+const mBookmark = document.getElementById('m-bookmark');
+const mApply = document.getElementById('m-apply');
+
+/* WhatsApp link */
+const waLink = document.getElementById('waLink');
+waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
+
+/* ======= Render functions ======= */
+function makeCard(exam){
+  const wrapper = document.createElement('article');
+  wrapper.className = 'exam-card';
+  wrapper.dataset.id = exam.id;
+  wrapper.innerHTML = `
+    <div class="exam-logo">${exam.name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase()}</div>
+    <div class="exam-body">
+      <div class="exam-title">
+        <h3>${exam.name}</h3>
+        <div style="min-width:140px; text-align:right">
+          <div class="pill">${exam.frequency.toUpperCase()}</div>
+          <div style="margin-top:6px" class="note">${exam.mode.toUpperCase()}</div>
+        </div>
+      </div>
+      <div class="exam-meta">${exam.accepted}</div>
+      <div class="exam-desc">${exam.shortDesc}</div>
+      <div class="exam-footer">
+        <div class="pill">Fee: ${exam.fee}</div>
+        <div style="margin-left:auto" class="card-actions">
+          <button class="bookmark-btn" data-id="${exam.id}">${ shortlist.has(exam.id) ? 'Bookmarked' : 'Bookmark' }</button>
+          <button class="view-btn" data-id="${exam.id}">View Details</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  /* handlers */
+  wrapper.querySelector('.view-btn').addEventListener('click', ()=> openModal(exam.id));
+  wrapper.querySelector('.bookmark-btn').addEventListener('click', (e)=>{
+    toggleShortlist(exam.id);
+    e.target.textContent = shortlist.has(exam.id) ? 'Bookmarked' : 'Bookmark';
+    updateCountNote();
+  });
+
+  return wrapper;
+}
+
+function renderGrid(list){
+  gridEl.innerHTML = '';
+  list.forEach(exam => gridEl.appendChild(makeCard(exam)));
+  countNote.textContent = `${list.length} exams displayed • ${shortlist.size} shortlisted`;
+}
+
+/* ======= Filtering ======= */
+function applyFilters(){
+  const q = (searchEl.value || '').trim().toLowerCase();
+  const q2 = (searchLarge.value || '').trim().toLowerCase();
+  const freq = filterFreq.value;
+  const mode = filterMode.value;
+  const diff = filterDiff.value;
+  const sortVal = sortBy.value;
+
+  let list = EXAMS.filter(e => {
+    if(freq && e.frequency !== freq) return false;
+    if(mode && (mode !== 'both') && e.mode !== mode) return false;
+    if(diff && e.difficulty !== diff) return false;
+
+    const hay = (e.name + ' ' + e.shortDesc + ' ' + e.accepted + ' ' + (e.tags||'')).toLowerCase();
+    if(q && !hay.includes(q)) return false;
+    if(q2 && !hay.includes(q2)) return false;
+    return true;
+  });
+
+  // sort
+  if(sortVal === 'name-asc') list.sort((a,b)=> a.name.localeCompare(b.name));
+  else if(sortVal === 'difficulty') list.sort((a,b)=> difficultyRank(a.difficulty) - difficultyRank(b.difficulty));
+
+  renderGrid(list);
+}
+
+function difficultyRank(d){ return d==='high'?1:(d==='medium'?2:3); }
+
+/* ======= Modal ======= */
+function openModal(id){
+  const e = EXAMS.find(x=>x.id===id);
+  if(!e) return;
+  mTitle.textContent = e.name;
+  mSub.textContent = `${capitalize(e.frequency)} • ${capitalize(e.mode)} • Difficulty: ${capitalize(e.difficulty)}`;
+  mOverview.innerHTML = e.shortDesc;
+  mPattern.innerHTML = e.pattern;
+  mElig.innerHTML = e.eligibility;
+  mDates.innerHTML = e.dates;
+  mTips.innerHTML = e.tips;
+  mAccepted.innerHTML = e.accepted;
+  mFee.innerHTML = e.fee;
+  mMode.innerHTML = e.mode;
+  mDiff.innerHTML = e.difficulty;
+  mOpenlink.onclick = ()=> window.open(e.official, '_blank');
+  mApply.onclick = ()=> window.open(e.official, '_blank');
+  mBookmark.onclick = ()=> { toggleShortlist(id); mBookmark.textContent = shortlist.has(id) ? 'Bookmarked' : 'Bookmark'; updateCountNote(); };
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+/* close modal */
+document.getElementById('m-close').addEventListener('click', ()=> { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+
+/* close on outside click */
+modal.addEventListener('click', (ev)=>{
+  if(ev.target === modal){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); }
+});
+
+/* ======= Shortlist (bookmark) ======= */
+function toggleShortlist(id){
+  if(shortlist.has(id)) shortlist.delete(id); else shortlist.add(id);
+  updateCountNote();
+}
+
+/* Export shortlist to CSV */
+exportShortlistBtn.addEventListener('click', ()=>{
+  if(shortlist.size === 0){ alert('No exams shortlisted'); return; }
+  const rows = [['Exam','Frequency','Mode','Difficulty','Fee','Official']];
+  shortlist.forEach(id=>{
+    const e = EXAMS.find(x=>x.id===id);
+    if(!e) return;
+    rows.push([e.name,e.frequency,e.mode,e.difficulty,e.fee,e.official]);
+  });
+  const csv = rows.map(r => r.map(c=> `"${(c+'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'exam_shortlist.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+/* ======= Utilities & events ======= */
+function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1) }
+function updateCountNote(){ countNote.textContent = `${document.querySelectorAll('.exam-card').length} exams displayed • ${shortlist.size} shortlisted` }
+
+/* search handlers */
+searchEl.addEventListener('input', debounce(applyFilters, 180));
+searchLarge.addEventListener('input', debounce(applyFilters, 180));
+filterFreq.addEventListener('change', applyFilters);
+filterMode.addEventListener('change', applyFilters);
+filterDiff.addEventListener('change', applyFilters);
+sortBy.addEventListener('change', applyFilters);
+clearFilters.addEventListener('click', ()=>{
+  searchEl.value = ''; searchLarge.value=''; filterFreq.value=''; filterMode.value=''; filterDiff.value=''; sortBy.value=''; applyFilters();
+});
+document.getElementById('showAll').addEventListener('click', ()=> { searchEl.value=''; searchLarge.value=''; filterFreq.value=''; filterMode.value=''; filterDiff.value=''; sortBy.value=''; applyFilters(); });
+
+/* debounce */
+function debounce(fn, wait){ let t; return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn.apply(this,args), wait); }}
+
+/* initial render */
+applyFilters();
+
+/* keyboard escape to close modal */
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && modal.style.display === 'flex') { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); } });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Valley Business School (HVBS) — MBA Programs, Admissions, Placements, Campus Tour</title>
+<meta name="description" content="Happy Valley Business School (HVBS), Coimbatore — NAAC A+, AICTE approved. Detailed programs, curriculum, fees, admissions, placements, campus tour, recruiters, faculty, and contact." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f5f8ff;
+    --card: #ffffff;
+    --brand-1: #0f3d91;
+    --brand-2: #2a1a86;
+    --accent: #ffb703;
+    --muted: #6b7280;
+    --glass: rgba(15,23,42,0.05);
+    --max:1200px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:#0f172a;line-height:1.5}
+  a{color:var(--brand-2);text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{max-width:var(--max);margin:0 auto;padding:0 18px}
+
+/* ===== HERO SLIDER ===== */
+.slider{
+  position:relative;
+  margin:24px auto;
+  border-radius:12px;
+  overflow:hidden;
+  max-width:var(--max);
+  box-shadow:0 18px 50px rgba(16,24,58,0.12);
+}
+.slides{display:flex;transition:transform .7s ease}
+.slide{min-width:100%;height:420px;background-size:cover;background-position:center;position:relative}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,34,95,0.5),rgba(35,20,106,0.4))}
+.hero-content{position:absolute;left:36px;top:50%;transform:translateY(-50%);z-index:3;color:#fff;max-width:680px}
+.hero-content h1{margin:0;font-size:34px;line-height:1.05;letter-spacing:-0.3px}
+.hero-content p{margin:10px 0 18px;color:rgba(255,255,255,0.92)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:#fff;padding:12px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(15,23,42,0.12)}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
+.slider-nav{position:absolute;right:18px;top:18px;display:flex;gap:8px;z-index:4}
+.dot{width:12px;height:12px;border-radius:999px;background:rgba(255,255,255,0.4);cursor:pointer;border:2px solid rgba(255,255,255,0.12)}
+.dot.active{background:var(--accent);box-shadow:0 6px 18px rgba(255,183,3,0.14)}
+
+/* ===== STATS ROW ===== */
+.stats{display:flex;gap:12px;margin-top:-28px;padding:0 18px;max-width:var(--max);margin-left:auto;margin-right:auto}
+.stat{flex:1;background:var(--card);padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.05);border:1px solid var(--glass)}
+.stat .k{font-size:18px;font-weight:800;color:var(--brand-1)}
+.stat .lbl{font-size:13px;color:var(--muted)}
+
+/* ===== MAIN TWO-COLUMN ===== */
+.main{display:grid;grid-template-columns:1fr 360px;gap:20px;max-width:var(--max);margin:22px auto;padding:0 18px}
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(2,6,23,0.04);border:1px solid var(--glass)}
+
+/* programs grid */
+.programs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.program{border-radius:12px;overflow:hidden;border:1px solid var(--glass);background:#fff;cursor:pointer;transition:transform .18s}
+.program:hover{transform:translateY(-6px)}
+.program .img{height:140px;background-size:cover;background-position:center}
+.program .info{padding:12px}
+.program h4{margin:0 0 6px;font-size:16px}
+.program .meta{font-size:13px;color:var(--muted)}
+
+/* admission steps */
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .num{width:40px;height:40px;border-radius:10px;background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.step .desc{font-size:14px}
+
+/* placements */
+.counters{display:flex;gap:12px;flex-wrap:wrap}
+.counter{flex:1;min-width:120px;background:linear-gradient(180deg,rgba(35,20,106,0.03),rgba(25,58,156,0.02));padding:12px;border-radius:10px;text-align:center}
+.counter .n{font-size:20px;font-weight:800;color:var(--brand-1)}
+.recruit-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;align-items:center}
+.recruit-logos img{width:100%;height:48px;object-fit:contain;filter:grayscale(0.05)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .25s}
+.gallery img:hover{transform:scale(1.04)}
+
+/* facilities */
+.facilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fac{background:linear-gradient(180deg,rgba(3,17,66,0.02),rgba(3,17,66,0.01));padding:12px;border-radius:10px;text-align:center}
+
+/* faculty */
+.faculty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.teacher{padding:12px;text-align:center}
+.teacher img{width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:block}
+
+/* FAQ */
+.faq .q{cursor:pointer;padding:12px;border-bottom:1px solid var(--glass);display:flex;justify-content:space-between;align-items:center}
+.faq .a{display:none;padding:12px;color:var(--muted)}
+
+/* sidebar contact */
+.contact .row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.contact .icon{width:46px;height:46;border-radius:10px;background:linear-gradient(90deg,var(--brand-1),var(--brand-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+
+/* video embed */
+.video-wrap{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* floating action */
+.fab{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:1200}
+.fab a{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:#fff;padding:10px 12px;border-radius:999px;box-shadow:0 12px 30px rgba(15,23,42,0.18);text-decoration:none;font-weight:700}
+
+/* responsive */
+@media(max-width:1000px){
+  .main{grid-template-columns:1fr;padding:0 12px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .programs{grid-template-columns:repeat(2,1fr)}
+  .hero-content{left:22px}
+}
+@media(max-width:640px){
+  .gallery img{height:100px}
+  .programs{grid-template-columns:repeat(1,1fr)}
+  .slide{height:320px}
+  .hero-content h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HERO SLIDER -->
+    <div class="slider" aria-label="HVBS hero slider">
+      <div class="slides" id="slides">
+        <div class="slide" style="background-image:url('https://happyvalley.in/wp-content/uploads/2022/11/campus1.jpg')" role="img" aria-label="HVBS campus view 1">
+          <div class="hero-content" role="article">
+            <h1>Happy Valley Business School (HVBS), Coimbatore</h1>
+            <p>NAAC A+ • AICTE Approved • Affiliated to Anna University — Industry-focused MBA programs with strong placement & industry connect.</p>
+            <div class="hero-ctas">
+              <button class="btn" onclick="scrollToId('programs')">Programs & Fees</button>
+              <button class="btn alt" onclick="openBrochure()">Download Brochure</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://happyvalley.in/wp-content/uploads/2022/11/auditorium.jpg')" role="img" aria-label="HVBS auditorium">
+          <div class="hero-content">
+            <h1>Industry-ready Infrastructure & Labs</h1>
+            <p>Modern smart classrooms, analytics labs, auditorium and industry collaboration for live projects.</p>
+            <div class="hero-ctas">
+              <button class="btn" onclick="scrollToId('admissions')">Admissions</button>
+              <button class="btn alt" onclick="scrollToId('gallery')">Campus Tour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://happyvalley.in/wp-content/uploads/2022/11/campus2.jpg')" role="img" aria-label="HVBS campus view 2">
+          <div class="hero-content">
+            <h1>Placements & Corporate Linkages</h1>
+            <p>Strong recruiter network, focused training and internship pipeline to boost career outcomes.</p>
+            <div class="hero-ctas">
+              <button class="btn" onclick="scrollToId('placements')">Placement Stats</button>
+              <button class="btn alt" onclick="openVideo()">Watch Campus Video</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-nav" id="dots" aria-hidden="false">
+        <div class="dot active" data-index="0" onclick="goTo(0)"></div>
+        <div class="dot" data-index="1" onclick="goTo(1)"></div>
+        <div class="dot" data-index="2" onclick="goTo(2)"></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats" role="region" aria-label="HVBS quick stats">
+      <div class="stat"><div class="k">NAAC A+</div><div class="lbl">Accreditation</div></div>
+      <div class="stat"><div class="k">120</div><div class="lbl">MBA Seats</div></div>
+      <div class="stat"><div class="k">~₹3.0 LPA</div><div class="lbl">Average (reported)</div></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main" role="main">
+
+      <!-- LEFT COLUMN -->
+      <div>
+
+        <!-- Overview -->
+        <section class="card" id="overview">
+          <h3 style="margin:0 0 8px">Overview</h3>
+          <p><strong>Happy Valley Business School (HVBS)</strong> is a NAAC-accredited B-School established in 2007, offering industry-aligned MBA programs, practical labs, a robust placement cell, and a student-centric campus on the Palakkad–Coimbatore corridor. Programs emphasize analytics, finance, healthcare management and logistics, with a mix of theoretical rigour and experiential learning.</p>
+        </section>
+
+        <!-- Programs -->
+        <section class="card" id="programs" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Programs & Curriculum</h3>
+            <div class="small" style="color:var(--muted)">Click a program for short details</div>
+          </div>
+
+          <div class="programs" style="margin-top:12px">
+            <div class="program" onclick="openProgram('MBA - General Management','2 years, AICTE-approved. Core management courses (Finance, Marketing, HR, Ops) + elective specializations.','https://happyvalley.in/wp-content/uploads/2022/11/campus1.jpg')">
+              <div class="img" style="background-image:url('https://happyvalley.in/wp-content/uploads/2022/11/classroom.jpg')"></div>
+              <div class="info"><h4>MBA — General Management</h4><div class="meta">2 years • Core + Electives • Internship in 2nd year</div></div>
+            </div>
+
+            <div class="program" onclick="openProgram('MBA - Business Analytics','Focus on Python, R, SQL, Tableau and business-driven analytics projects. Includes capstone project.','https://happyvalley.in/wp-content/uploads/2023/06/facility-analytics.jpg')">
+              <div class="img" style="background-image:url('https://happyvalley.in/wp-content/uploads/2023/06/facility-analytics.jpg')"></div>
+              <div class="info"><h4>MBA — Business Analytics</h4><div class="meta">Tool-based labs • Capstone projects • Industry mentorship</div></div>
+            </div>
+
+            <div class="program" onclick="openProgram('MBA - Banking & Finance','Comprehensive finance curriculum with certifications & internships.','https://happyvalley.in/wp-content/uploads/2022/11/auditorium.jpg')">
+              <div class="img" style="background-image:url('https://happyvalley.in/wp-content/uploads/2022/11/auditorium.jpg')"></div>
+              <div class="info"><h4>MBA — Banking & Finance</h4><div class="meta">Financial analytics • Risk management modules</div></div>
+            </div>
+
+            <div class="program" onclick="openProgram('MBA - Healthcare Management','Hospital administration, operations & healthcare policy modules.','https://happyvalley.in/wp-content/uploads/2022/11/campus2.jpg')">
+              <div class="img" style="background-image:url('https://happyvalley.in/wp-content/uploads/2022/11/campus2.jpg')"></div>
+              <div class="info"><h4>MBA — Healthcare Management</h4><div class="meta">Industry tie-ups with hospitals • internships</div></div>
+            </div>
+
+            <div class="program" onclick="openProgram('MBA - Logistics & SCM','ERP, SCM labs and industrial projects.','https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=60')">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=60')"></div>
+              <div class="info"><h4>MBA — Logistics & Supply Chain</h4><div class="meta">Practical training & internships</div></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="small" id="curriculum-summary">
+            <strong>Curriculum Snapshot:</strong> Semester-wise courses include Managerial Economics, Quantitative Methods, Organizational Behaviour, Marketing Management, Financial Management, Operations Management, Analytics Electives, Project Management and Industry Capstone.
+          </div>
+        </section>
+
+        <!-- Admissions -->
+        <section class="card" id="admissions" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Admission & Eligibility</h3>
+          <div class="steps" style="margin-top:8px">
+            <div class="step"><div class="num">1</div><div class="desc"><strong>Online application</strong> — apply via official HVBS admission portal.</div></div>
+            <div class="step"><div class="num">2</div><div class="desc"><strong>Entrance score</strong> — TANCET / CAT / MAT / KMAT (as applicable).</div></div>
+            <div class="step"><div class="num">3</div><div class="desc"><strong>Shortlisting</strong> — based on score & academic record.</div></div>
+            <div class="step"><div class="num">4</div><div class="desc"><strong>GD & PI</strong> — Group discussion and personal interview.</div></div>
+            <div class="step"><div class="num">5</div><div class="desc"><strong>Admission Offer</strong> — After document verification & fee payment.</div></div>
+          </div>
+
+          <div style="margin-top:10px">
+            <strong>Eligibility:</strong> Graduate in any discipline with minimum 50% aggregate (45% for reserved categories as per norms). <br>
+            <strong>Documents required:</strong> UG mark sheets, entrance scorecard, ID proof, passport photo, transfer/TC (as applicable).
+          </div>
+
+        </section>
+
+        <!-- Placements -->
+        <section class="card" id="placements" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Placements & Career Outcomes</h3>
+            <div class="small" style="color:var(--muted)">Numbers from college reports & verified sources</div>
+          </div>
+
+          <div class="counters" style="margin-top:12px">
+            <div class="counter"><div class="n" data-from="0" data-to="300000">₹3.0 LPA</div><div class="small">Average (approx.)</div></div>
+            <div class="counter"><div class="n" data-from="0" data-to="1200000">₹10–12 LPA</div><div class="small">Highest (reported)</div></div>
+            <div class="counter"><div class="n" data-from="0" data-to="100">100%</div><div class="small">Placement Assistance</div></div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h4 style="margin-bottom:8px">Sector-wise placements (sample)</h4>
+            <ul>
+              <li><strong>IT & Analytics:</strong> 30% — roles: Business Analyst, Data Analyst, Analytics Consultant</li>
+              <li><strong>Banking & Finance:</strong> 25% — roles: Relationship Manager, Financial Analyst, Credit Analyst</li>
+              <li><strong>FMCG & Retail:</strong> 20% — roles: Marketing Executive, Brand Management Trainee</li>
+              <li><strong>Logistics & Operations:</strong> 10% — roles: Supply Chain Executive, Operations Analyst</li>
+              <li><strong>Consulting & Others:</strong> 15% — roles: Management Trainee, HR Executive</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4 style="margin-bottom:8px">Top Recruiters</h4>
+            <div class="recruit-logos">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Amazon_icon.svg" alt="Amazon">
+              <img src="https://1000logos.net/wp-content/uploads/2021/05/HDFC-Bank-Logo.png" alt="HDFC">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Infosys_logo.svg" alt="Infosys">
+              <img src="https://www.logo.wine/a/logo/Wipro/Wipro-Logo.wine.svg" alt="Wipro">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Axis_Bank_Logo.svg" alt="Axis">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/ICICI_Bank_logo.svg" alt="ICICI">
+            </div>
+          </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="card" id="gallery" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Campus Gallery</h3>
+          <div class="gallery" aria-hidden="false">
+            <!-- 12 images -->
+            <img src="https://happyvalley.in/wp-content/uploads/2022/11/campus1.jpg" alt="campus 1" onclick="openLightbox(this.src)">
+            <img src="https://happyvalley.in/wp-content/uploads/2022/11/campus2.jpg" alt="campus 2" onclick="openLightbox(this.src)">
+            <img src="https://happyvalley.in/wp-content/uploads/2022/11/auditorium.jpg" alt="auditorium" onclick="openLightbox(this.src)">
+            <img src="https://happyvalley.in/wp-content/uploads/2022/11/classroom.jpg" alt="classroom" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=60" alt="library" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1532009324734-20a7a5813719?auto=format&fit=crop&w=1200&q=60" alt="students" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1200&q=60" alt="lab" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=60" alt="events" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=60" alt="campus life" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=60" alt="students group" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1200&q=60" alt="conference" onclick="openLightbox(this.src)">
+            <img src="https://images.unsplash.com/photo-1498842812179-c81beecf902c?auto=format&fit=crop&w=1200&q=60" alt="placement drive" onclick="openLightbox(this.src)">
+          </div>
+        </section>
+
+        <!-- Facilities -->
+        <section class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Facilities & Student Services</h3>
+          <div class="facilities">
+            <div class="fac">Smart Classrooms & Projectors</div>
+            <div class="fac">Computer & Analytics Labs</div>
+            <div class="fac">Library with e-resources</div>
+            <div class="fac">Auditorium & Events</div>
+            <div class="fac">Hostel – Boys & Girls</div>
+            <div class="fac">Transport & Fleet</div>
+            <div class="fac">Sports & Fitness Centre</div>
+            <div class="fac">Cafeteria & Food Court</div>
+          </div>
+        </section>
+
+        <!-- Faculty -->
+        <section class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Selected Faculty</h3>
+          <div class="faculty-grid">
+            <div class="teacher">
+              <img src="https://happyvalley.in/wp-content/uploads/2023/06/faculty1.jpg" alt="Dr Kanagaraj">
+              <div style="font-weight:800">Dr. C. Kanagaraj</div>
+              <div class="small" style="color:var(--muted)">Dean — Leadership & Strategy</div>
+            </div>
+            <div class="teacher">
+              <img src="https://happyvalley.in/wp-content/uploads/2023/06/faculty2.jpg" alt="Prof Anita">
+              <div style="font-weight:800">Prof. Anita R.</div>
+              <div class="small" style="color:var(--muted)">Finance & Research</div>
+            </div>
+            <div class="teacher">
+              <img src="https://happyvalley.in/wp-content/uploads/2023/06/faculty3.jpg" alt="Prof Mohan">
+              <div style="font-weight:800">Prof. S. Mohan</div>
+              <div class="small" style="color:var(--muted)">Marketing & Analytics</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements & International -->
+        <section class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Achievements & Global Exposure</h3>
+          <ul>
+            <li>NAAC A+ Accreditation (latest cycle)</li>
+            <li>Industry partnerships for student internships & live projects</li>
+            <li>MOUs with international universities for student exchange (short-term)</li>
+            <li>Student incubation & entrepreneurship support</li>
+            <li>Regular national conferences & student management fests</li>
+          </ul>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:6px 0">International Programs</h4>
+            <p class="small">Short-term exchange programs and faculty-led study tours to partner institutions (subject to availability & agreements). Management certifications & global case studies included in curriculum.</p>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="card faq" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Frequently Asked Questions (FAQ)</h3>
+          <div class="q" onclick="toggleFAQ(this)"><div>Does HVBS accept TANCET for MBA?</div><div>+</div></div>
+          <div class="a">Yes — HVBS accepts TANCET scores in addition to national scores like CAT/MAT as per the admission calendar.</div>
+
+          <div class="q" onclick="toggleFAQ(this)"><div>What is the intake per year?</div><div>+</div></div>
+          <div class="a">MBA intake is 120 seats (subject to university/AICTE approvals).</div>
+
+          <div class="q" onclick="toggleFAQ(this)"><div>Are scholarships available?</div><div>+</div></div>
+          <div class="a">HVBS provides merit scholarships, fee concessions and performance-based awards. Contact the admissions office for criteria.</div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside>
+
+        <!-- Contact Card -->
+        <div class="card contact" id="contact">
+          <h3 style="margin:0 0 8px">Contact Admissions</h3>
+          <div class="row"><div class="icon">📍</div><div><strong>Address</strong><div class="small" style="color:var(--muted)">Off Palakkad – Coimbatore Highway, Velanthavalam Road, K.G Chavadi, Coimbatore – 641105</div></div></div>
+          <div class="row"><div class="icon">📞</div><div><strong>Phone</strong><div class="small" style="color:var(--muted)"><a href="tel:04222656565">0422-2656565</a>, <a href="tel:+919894142404">+91-98941-2404</a></div></div></div>
+          <div class="row"><div class="icon">✉️</div><div><strong>Email</strong><div class="small" style="color:var(--muted)"><a href="mailto:bschool@happyvalley.in">bschool@happyvalley.in</a></div></div></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button class="btn" onclick="openBrochure()">Download Brochure</button>
+            <a class="btn alt" href="https://happyvalley.in/admissions" target="_blank" rel="noopener">Apply Online</a>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong style="display:block;margin-bottom:6px">Follow HVBS</strong>
+            <div style="display:flex;gap:8px">
+              <a href="https://www.facebook.com/happyvalleybs/" target="_blank" rel="noopener" aria-label="Facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="fb" style="width:36px;height:36px"></a>
+              <a href="https://www.instagram.com/happyvalleybusinessschool/" target="_blank" rel="noopener" aria-label="Instagram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="ig" style="width:36px;height:36px"></a>
+              <a href="https://www.youtube.com/@happyvalleybusinessschool" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="yt" style="width:36px;height:36px"></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video -->
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Campus Video Tour</h3>
+          <div class="video-wrap">
+            <!-- Replace with actual campus video if you have -->
+            <iframe src="https://www.youtube.com/embed/IC8X6l2YHfQ" title="HVBS Campus Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Location</h3>
+          <iframe title="HVBS map" src="https://www.google.com/maps?q=Happy+Valley+Business+School+Coimbatore&output=embed" style="height:220px;border-radius:8px"></iframe>
+          <div class="small" style="color:var(--muted);margin-top:8px">Nearest landmark: Velanthavalam Road / Palakkad highway</div>
+        </div>
+
+        <!-- Quick facts -->
+        <div class="card" style="margin-top:16px;text-align:center">
+          <h3 style="margin:0 0 8px">Quick Facts</h3>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <div style="background:#eef5ff;padding:10px;border-radius:8px"><strong>Est</strong><div class="small" style="color:var(--muted)">2007</div></div>
+            <div style="background:#eef5ff;padding:10px;border-radius:8px"><strong>Mode</strong><div class="small" style="color:var(--muted)">Full-time</div></div>
+            <div style="background:#eef5ff;padding:10px;border-radius:8px"><strong>Affiliation</strong><div class="small" style="color:var(--muted)">Anna University</div></div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div> <!-- /main -->
+
+    <div style="max-width:var(--max);margin:22px auto;padding:0 18px;color:var(--muted);font-size:13px">
+      <strong>Sources & Notes:</strong> Content derived from HVBS official materials and public reports. For the latest fees, seats and admission dates always verify on the official website (happyvalley.in).
+    </div>
+
+    <div style="height:24px"></div>
+  </div> <!-- /container -->
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.8);align-items:center;justify-content:center;z-index:2200" onclick="closeLightbox()">
+    <img id="lbimg" src="" alt="image" style="max-width:92%;max-height:92%;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,0.6)">
+  </div>
+
+  <!-- FAB -->
+  <div class="fab" role="navigation" aria-label="contact">
+    <a href="https://wa.me/919894142404?text=Hi%20HVBS%2C%20I%20want%20info%20on%20MBA" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a href="tel:04222656565">📞 Call</a>
+  </div>
+
+<script>
+/* Slider */
+let idx = 0;
+const slides = document.getElementById('slides');
+const total = slides.children.length;
+const dots = Array.from(document.querySelectorAll('.dot'));
+function goTo(i){
+  idx = i % total;
+  slides.style.transform = 'translateX(' + (-idx*100) + '%)';
+  dots.forEach(d=>d.classList.remove('active'));
+  dots[idx].classList.add('active');
+}
+function nextSlide(){ idx = (idx + 1) % total; goTo(idx); }
+let sliderInterval = setInterval(nextSlide, 5000);
+
+/* Lightbox */
+function openLightbox(src){
+  document.getElementById('lbimg').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeLightbox(){
+  document.getElementById('lbimg').src = '';
+  document.getElementById('lightbox').style.display = 'none';
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLightbox(); });
+
+/* Program popup (simple) */
+function openProgram(title, desc, img){
+  const w = window.open('', '_blank', 'width=900,height=700,scrollbars=yes');
+  w.document.write('<html><head><title>'+title+'</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"></head><body style="font-family:Poppins,Arial;margin:20px"><h2>'+title+'</h2><img src="'+img+'" style="width:100%;height:240px;object-fit:cover;border-radius:8px"><p style="margin-top:12px">'+desc+'</p><p style="font-weight:800">For admission & detailed syllabus visit <a href="https://happyvalley.in" target="_blank">official site</a>.</p></body></html>');
+  w.document.close();
+}
+
+/* Brochure */
+function openBrochure(){
+  // replace with real brochure link if available
+  window.open('https://happyvalley.in/brochure.pdf', '_blank');
+}
+
+/* FAQ toggle */
+function toggleFAQ(el){
+  const nxt = el.nextElementSibling;
+  if(!nxt) return;
+  const sign = el.querySelector('div:last-child');
+  if(nxt.style.display === 'block'){ nxt.style.display = 'none'; sign.textContent = '+'; }
+  else { nxt.style.display = 'block'; sign.textContent = '−'; }
+}
+
+/* Counters (simple formatting) */
+function animateCounters(){
+  document.querySelectorAll('.counter .n').forEach(el=>{
+    const to = el.getAttribute('data-to');
+    if(!to) return;
+    // numeric only - keep text if it's a range (non-numeric)
+    if(isNaN(Number(to))) return;
+    let from = Number(el.getAttribute('data-from')||0);
+    const end = Number(to);
+    const step = Math.max(1, Math.floor((end - from) / 60));
+    const intv = setInterval(()=>{
+      from += step;
+      if(from >= end){ from = end; clearInterval(intv); }
+      if(end >= 100000){
+        el.textContent = '₹' + (from/100000).toFixed(1) + 'L';
+      } else el.textContent = from;
+    }, 16);
+  });
+}
+window.addEventListener('load', animateCounters);
+
+/* slider dot click sets interval properly */
+dots.forEach((d,i)=>d.addEventListener('click', ()=>{ clearInterval(sliderInterval); goTo(i); sliderInterval = setInterval(nextSlide,5000); }));
+
+/* helper scroll */
+function scrollToId(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+
+/* open video (fallback) */
+function openVideo(){ window.open('https://www.youtube.com/watch?v=IC8X6l2YHfQ', '_blank'); }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA FAQ – Happy Valley Guide</title>
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #1f2937;
+            color: #fff;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 20px;
+        }
+
+        .top-bar div {
+            margin-right: 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Moving Logo */
+        .logo-container {
+            overflow: hidden;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 36px;
+            font-weight: bold;
+            color: #1f2937;
+            padding: 0 20px;
+            position: absolute;
+            left: 0;
+            animation: moveLogo 6s linear infinite;
+        }
+
+        @keyframes moveLogo {
+            0% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        /* Navbar Links */
+        .nav-links {
+            margin-top: 10px;
+            display: flex;          
+            gap: 30px;              
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f2937;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4e73df;
+        }
+
+        /* Banner */
+        .banner {
+            background-image: url('https://images.squarespace-cdn.com/content/v1/5fc463b9df132613bbd422a5/1607559213633-RU0GHLJ43QYEE3VKV5K6/Graduations+Now+Blog+Different+Types+of+High+School+Graduation+Hats.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .banner::before {
+            content: "";
+            position: absolute;
+            top:0; left:0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.800);
+        }
+        .banner h1, .banner p {
+            position: relative;
+            z-index: 2;
+        }
+        .banner h1 { font-size: 50px; font-weight: bold; }
+        .banner p { font-size: 18px; }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            flex: 2;
+        }
+        .faq-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid transparent;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .faq-card.active {
+            border-left-color: #0fa14e;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .faq-question {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+        .faq-answer {
+            display: none;
+            margin-top: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        .faq-card.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Sidebar Enquiry Form */
+.sidebar {
+    flex: 0.8; /* reduced width from 1 to 0.8 for narrower column */
+    background: #0a4d6b;
+    padding: 20px;
+    border-radius: 8px;
+    color: #fff;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.sidebar input {
+    width: 100%;
+    padding: 5px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 3px;
+    font-size: 15px;
+}
+
+.sidebar button {
+    background: linear-gradient(135deg, #4e73df, #7b5cff); /* same as CTA buttons */
+    border: none;
+    padding: 12px 20px;
+    width: 100%;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.sidebar button:hover {
+    background: linear-gradient(135deg, #3651b3, #5a2dcc); /* CTA hover gradient */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+
+        /* Explore More Buttons */
+        .extra-sections {
+            margin: 40px auto;
+            max-width: 1200px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .extra-sections h2 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+        .explore-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        /* Updated Explore More Buttons */
+/* Vibrant Professional Buttons */
+.explore-btn {
+    display: inline-block;
+    padding: 18px 30px;
+    background: linear-gradient(135deg, #193a9c, #23146a); /* vibrant gradient */
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: linear-gradient(135deg, #031142, #15063c); /* slightly darker on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+
+        /* WhatsApp Floating Button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .whatsapp-button img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Helpline Banner */
+        .helpline {
+            background: linear-gradient(135deg, #031142, #15063c);
+            color: #fff;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 40px 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .helpline:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 992px) {
+            .main-content { flex-direction: column; }
+            .nav-links { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>Call: +91 95003 77314</div>
+        <div>Email: admissions@happyvalley.edu</div>
+    </div>
+
+    <div class="navbar">
+        <div class="logo-container">
+            <div class="logo">MBA GUIDE</div>
+        </div>
+        <div class="nav-links">
+            <a href="faq.html">FAQ</a>
+            <a href="comparecolleges.html">Compare Colleges</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <div class="banner">
+        <h1>Your MBA Journey Starts Here</h1>
+        <p>Clear all doubts → See comparisons → Choose the right MBA college</p>
+    </div>
+
+    <div class="main-content">
+        <!-- FAQ Column -->
+        <div class="faq-container">
+            <h2>FAQs</h2>
+
+            <div class="faq-card" onclick="toggleFAQ(this)">
+                <div class="faq-question">1. What is the difference between MBA and PGDM degree? <span class="faq-icon">+</span></div>
+                <div class="faq-answer">
+                    A Master of Business Administration (MBA) degree is a theory-based program focusing on business fundamentals. PGDM is a diploma, practical-based, offered by AICTE-approved institutions.
+                </div>
+            </div>
+
+            <div class="faq-card" onclick="toggleFAQ(this)">
+                <div class="faq-question">2. Are MBA courses only for entrepreneurs? <span class="faq-icon">+</span></div>
+                <div class="faq-answer">
+                    No. MBA courses are for anyone wanting to understand business frameworks, management systems, and organizational processes.
+                </div>
+            </div>
+
+            <div class="faq-card" onclick="toggleFAQ(this)">
+                <div class="faq-question">3. Which is better, full-time or online MBA? <span class="faq-icon">+</span></div>
+                <div class="faq-answer">
+                    Full-time MBA provides classroom experience; online MBA is flexible but may lack campus exposure.
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Enquiry Form -->
+        <div class="sidebar">
+            <h3>Enquire for more</h3>
+            <input type="text" placeholder="Enter your name" required>
+            <input type="email" placeholder="Enter your E-mail" required>
+            <input type="tel" placeholder="Enter your phone" required>
+            <button>Submit</button>
+        </div>
+    </div>
+
+    <!-- Explore More Section -->
+    <div class="extra-sections">
+        <h2>Explore More</h2>
+        <div class="explore-buttons">
+            <a href="allmbaclg.html" class="explore-btn">All MBA Colleges</a>
+            <a href="whymbaincbe.html" class="explore-btn">Why MBA in Coimbatore?</a>
+            <a href="entrance.html" class="explore-btn">Entrance Exams</a>
+            <a href="applynow.html" class="explore-btn">Apply Now</a>
+            <a href="directadm.html" class="explore-btn">Get Direct Admission</a>
+        </div>
+    </div>
+
+    <!-- Helpline -->
+    <div class="helpline">
+        Helpline: +91 80957 97575
+    </div>
+
+    <script>
+        function toggleFAQ(card) {
+            const isActive = card.classList.contains('active');
+            document.querySelectorAll('.faq-card').forEach(c => {
+                c.classList.remove('active');
+                c.querySelector('.faq-answer').style.display = 'none';
+            });
+
+            if(!isActive) {
+                card.classList.add('active');
+                card.querySelector('.faq-answer').style.display = 'block';
+            }
+        }
+    </script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919500377314" target="_blank" class="whatsapp-button">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Chat" />
+    </a>
+
+</body>
+</html>
